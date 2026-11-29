@@ -46,20 +46,17 @@ class PisteControleur
                 $erreurs[] = 'Veuillez choisir un genre.';
             }
 
-            // Vérification du fichier audio
-            if (!isset($_FILES['fichier_audio']) || $_FILES['fichier_audio']['error'] !== UPLOAD_ERR_OK) {
+            if (!isset($_FILES['fichier_audio']) || $_FILES['fichier_audio']['error'] !== 0) {
                 $erreurs[] = 'Veuillez envoyer un fichier audio.';
             } else {
-                $nomOriginal = $_FILES['fichier_audio']['name'];
-                $extension = strtolower(pathinfo($nomOriginal, PATHINFO_EXTENSION));
+                $nomFichier = $_FILES['fichier_audio']['name'];
 
-                if (!in_array($extension, ['mp3', 'wav'], true)) {
-                    $erreurs[] = 'Seuls les fichiers .mp3 et .wav sont autorisés.';
+                if (!str_ends_with(strtolower($nomFichier), '.mp3')) {
+                    $erreurs[] = 'Seuls les fichiers .mp3 sont autorisés.';
                 }
             }
 
             if (empty($erreurs)) {
-                $nomFichier = basename($_FILES['fichier_audio']['name']);
                 $destination = __DIR__ . '/../../data/pistes/' . $nomFichier;
 
                 if (move_uploaded_file($_FILES['fichier_audio']['tmp_name'], $destination)) {
