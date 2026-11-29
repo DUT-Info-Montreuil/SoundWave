@@ -13,11 +13,18 @@ require_once __DIR__ . '/../src/Controleur/UtilisateurControleur.php';
 $module = $_GET['module'] ?? 'piste';
 $action = $_GET['action'] ?? ($_GET['route'] ?? 'liste');
 
-if ($module === 'piste' && $action === 'liste') {
+if ($module === 'piste') {
     $repo = new PisteRepository();
     $vue = new PisteListeVue();
     $controleur = new PisteControleur($repo, $vue);
-    $controleur->liste();
+    if ($action === 'liste') {
+        $controleur->liste();
+    }elseif ($action === 'publier'){
+        $controleur->publier();
+    }else {
+        echo 'Page introuvable';
+    }
+
 } elseif ($module === 'utilisateur' || $module === 'visiteur') {
     $userRepo = new UtilisateurRepository();
     $userView = new UtilisateurVue();
