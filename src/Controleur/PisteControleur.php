@@ -2,6 +2,8 @@
 
 require_once __DIR__ . '/../Modele/PisteRepository.php'; 
 require_once __DIR__ . '/../Vue/PisteListeVue.php';
+require_once __DIR__ . '/../Commun/Csrf.php'; 
+require_once __DIR__ . '/../Vue/PisteDetailVue.php'; 
 
 class PisteControleur
 {

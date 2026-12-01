@@ -8,7 +8,7 @@ require_once __DIR__ . '/../Vue/UtilisateurVue.php';
 require_once __DIR__ . '/../Modele/UtilisateurRepository.php';
 require_once __DIR__ . '/../Controleur/UtilisateurControleur.php';
 
-class routeur{
+class Routeur{
 
     public function diriger(array $query): void
     {
