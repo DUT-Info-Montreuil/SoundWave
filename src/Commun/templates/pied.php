@@ -22,9 +22,11 @@ $piste = $contexte['piste'] ?? null
     <?php if (isset($piste)) : ?>
         <div class="player-controls">
             <div class="player-buttons">
-                <span>⏮</span>
-                <button class="player-play-btn" id="playbutton" onclick="playbutton()">▶</button>
-                <span>⏭</span>
+                <button>⏮</button>
+                <button onclick="reculer()">⟲</button>
+                <button class="player-play-btn" id="playbutton" onclick="jouer()">▶</button>
+                <button onclick="avancer()">⟳</button>
+                <button>⏭</button>
             </div>
             <div class="player-progress">
                 <span id="progression">0:00</span>

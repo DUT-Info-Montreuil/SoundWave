@@ -1,4 +1,4 @@
-const bouton_play = document.getElementById('playbutton')
+const bouton_jouer = document.getElementById('playbutton')
 
 const span_progession = document.getElementById('progression')
 const span_max_duration = document.getElementById('max-duration')
@@ -28,14 +28,22 @@ function minutes_secondes(temps) {
     return minutes + ":" + (secondes < 10 ? "0" : "") + secondes
 }
 
-function playbutton() {
+function jouer() {
     if (player.paused) {
         player.play()
-        bouton_play.textContent = '⏸';
+        bouton_jouer.textContent = '⏸';
         span_max_duration.textContent = minutes_secondes(player.duration)
     }
     else {
         player.pause()
-        bouton_play.textContent = '▶'
+        bouton_jouer.textContent = '▶'
     }
+}
+
+function reculer(){
+    player.currentTime = Math.max(0, player.currentTime - 10)
+}
+
+function avancer(){
+    player.currentTime = Math.min(player.duration, player.currentTime + 10)
 }
