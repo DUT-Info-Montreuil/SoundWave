@@ -118,13 +118,13 @@ class PisteRepository extends BDD{
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function ajouterPiste(string $titre, string $description, string $fichierAudio, int $idGenre, int $idTag): void
+    public function ajouterPiste(string $titre, string $description, string $fichierAudio, array $idsGenres, array $idsTags): void
     {
-        $Piste = self::$pdo->prepare(
+        $piste = self::$pdo->prepare(
             "INSERT INTO piste (titre, description, fichier_audio)
              VALUES (:titre, :description, :fichier_audio)"
         );
-        $Piste->execute([
+        $piste->execute([
             'titre' => $titre,
             'description' => $description,
             'fichier_audio' => $fichierAudio
@@ -134,21 +134,25 @@ class PisteRepository extends BDD{
         $idPiste = (int) self::$pdo->lastInsertId();
 
 
-        $Genre = self::$pdo->prepare(
+        $genre = self::$pdo->prepare(
             "INSERT INTO possede_genre (id_piste, id_genre) VALUES (:id_piste, :id_genre)"
         );
-        $Genre->execute([
-            'id_piste' => $idPiste,
-            'id_genre' => $idGenre
-        ]);
+        foreach ($idsGenres as $idGenre) {
+            $genre->execute([
+                'id_piste' => $idPiste,
+                'id_genre' => (int) $idGenre
+            ]);
+        }
 
-        $Tag = self::$pdo->prepare(
+        $tag = self::$pdo->prepare(
                 "INSERT INTO possede_tag (id_piste, id_tag) VALUES (:id_piste, :id_tag)"
         );
-        $Tag->execute([
-            'id_piste' => $idPiste,
-            'id_tag' => $idTag
-        ]);
+        foreach ($idsTags as $idTag) {
+            $tag->execute([
+                'id_piste' => $idPiste,
+                'id_tag' => (int) $idTag
+            ]);
+        }
     }
 
 }

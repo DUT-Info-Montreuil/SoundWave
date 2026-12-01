@@ -36,14 +36,17 @@ class PisteControleur
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $titre = isset($_POST['titre']) ? trim((string) $_POST['titre']) : '';
             $description = isset($_POST['description']) ? trim((string) $_POST['description']) : '';
-            $idGenre = isset($_POST['id_genre']) ? (int) $_POST['id_genre'] : 0;
-            $idTag = isset($_POST['id_tag']) ? (int) $_POST['id_tag'] : 0;
+            $genresChoisis = isset($_POST['genres']) && is_array($_POST['genres']) ? $_POST['genres'] : [];
+            $tagsChoisis = isset($_POST['tags']) && is_array($_POST['tags']) ? $_POST['tags'] : [];
 
             if ($titre === '') {
                 $erreurs[] = 'Le titre est obligatoire.';
             }
-            if ($idGenre <= 0) {
+            if (empty($genresChoisis)) {
                 $erreurs[] = 'Veuillez choisir un genre.';
+            }
+            if (empty($tagsChoisis)) {
+                $erreurs[] = 'Veuillez choisir un tag.';
             }
 
             if (!isset($_FILES['fichier_audio']) || $_FILES['fichier_audio']['error'] !== 0) {
@@ -57,15 +60,11 @@ class PisteControleur
             }
 
             if (empty($erreurs)) {
-                
-                $dossierUploads = '/tmp/soundwave_pistes/';
-                if (!is_dir($dossierUploads)) {
-                    mkdir($dossierUploads, 0777, true);
-                }
+                $dossierUploads = __DIR__ . '/../../data/pistes/';
                 $destination = $dossierUploads . $nomFichier;
 
                 if (move_uploaded_file($_FILES['fichier_audio']['tmp_name'], $destination)) {
-                    $this->repo->ajouterPiste($titre, $description, $nomFichier, $idGenre, $idTag);
+                    $this->repo->ajouterPiste($titre, $description, $nomFichier, $genresChoisis, $tagsChoisis);
                     header('Location: index.php?module=piste&action=liste');
                     exit;
                 } else {

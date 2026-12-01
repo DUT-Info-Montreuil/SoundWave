@@ -32,27 +32,23 @@ class PisteAjoutVue extends Vue
             </div>
 
             <div>
-                <label for="id_genre">Genre * :</label>
-                <select name="id_genre" id="id_genre" required>
-                    <option value="">Choisir un genre</option>
-                    <?php foreach ($genres as $genre): ?>
-                        <option value="<?= (int) $genre['id_genre'] ?>">
-                            <?= e(ucfirst((string) $genre['nom'])) ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
+                <p>Genres * :</p>
+                <?php foreach ($genres as $genre): ?>
+                    <label>
+                        <input type="checkbox" name="genres[]" value="<?= (int) $genre['id_genre'] ?>">
+                        <?= e(ucfirst((string) $genre['nom'])) ?>
+                    </label>
+                <?php endforeach; ?>
             </div>
 
             <div>
-                <label for="id_tag">Tag :</label>
-                <select name="id_tag" id="id_tag" required>
-                    <option value="">Aucun tag</option>
-                    <?php foreach ($tags as $tag): ?>
-                        <option value="<?= (int) $tag['id_tag'] ?>">
-                            <?= e(ucfirst((string) $tag['nom'])) ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
+                <p>Tags * :</p>
+                <?php foreach ($tags as $tag): ?>
+                    <label>
+                        <input type="checkbox" name="tags[]" value="<?= (int) $tag['id_tag'] ?>">
+                        <?= e(ucfirst((string) $tag['nom'])) ?>
+                    </label>
+                <?php endforeach; ?>
             </div>
 
             <div>
