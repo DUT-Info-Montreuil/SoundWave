@@ -1,4 +1,5 @@
 <?php
+    require_once __DIR__ . '/../Autorisations.php';
 	require_once __DIR__ . '/../Template.php';
 	require_once __DIR__ . '/../Xss.php';
 ?>
@@ -36,7 +37,7 @@
     </div>
 
     <div class="topbar-auth">
-        <?php if(!isset($_SESSION['id_utilisateur'])): ?>
+        <?php if(!Autorisations::estConnecté()): ?>
         <a href="index.php?module=utilisateur&action=formulaireInscription" class="btn-ghost">Inscription</a>
         <a href="index.php?module=utilisateur&action=formulaireConnexion" class="btn-purple">Connexion</a>
         <?php else: ?>

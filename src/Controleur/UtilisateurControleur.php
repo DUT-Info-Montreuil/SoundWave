@@ -1,5 +1,6 @@
 <?php
 
+require_once __DIR__ . "/../Commun/Autorisations.php";
 require_once __DIR__ . "/../Modele/UtilisateurRepository.php";
 require_once __DIR__ . "/../Vue/UtilisateurVue.php";
 
@@ -14,10 +15,13 @@ class UtilisateurControleur {
 	}
 
 	public function formulaireInscription(): void {
-		$this->userView->formulaireInscription();
+        Autorisations::redirigerAccueilSi(Autorisations::estConnecté());
+        $this->userView->formulaireInscription();
 	}
 
 	public function inscrire(): void {
+        Autorisations::redirigerAccueilSi(Autorisations::estConnecté());
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             die("Mauvaise méthode HTTP");
         }
@@ -43,10 +47,13 @@ class UtilisateurControleur {
 	}
 
 	public function formulaireConnexion(): void {
+        Autorisations::redirigerAccueilSi(Autorisations::estConnecté());
         $this->userView->formulaireConnexion();
 	}
 
 	public function connecter() {
+        Autorisations::redirigerAccueilSi(Autorisations::estConnecté());
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             die("Mauvaise méthode HTTP");
         }
@@ -75,10 +82,13 @@ class UtilisateurControleur {
 	}
 
     public function validationDeconnexion(): void {
+        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
         $this->userView->validationDeconnexion();
     }
 
     public function deconnecter() {
+        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             die("Mauvaise méthode HTTP");
         }
