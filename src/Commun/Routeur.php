@@ -42,7 +42,9 @@ class routeur{
                 'inscrire' => $controleur->inscrire(),
                 'formulaireConnexion' => $controleur->formulaireConnexion(),
                 'connecter' => $controleur->connecter(),
-                default => $this->introuvable(),
+                'validationDeconnexion' => $controleur->validationDeconnexion(),
+                'deconnecter' => $controleur->deconnecter(),
+                default => $this->introuvable()
             };
             return;
         }
