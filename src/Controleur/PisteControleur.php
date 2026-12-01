@@ -57,7 +57,12 @@ class PisteControleur
             }
 
             if (empty($erreurs)) {
-                $destination = __DIR__ . '/../../data/pistes/' . $nomFichier;
+                
+                $dossierUploads = '/tmp/soundwave_pistes/';
+                if (!is_dir($dossierUploads)) {
+                    mkdir($dossierUploads, 0777, true);
+                }
+                $destination = $dossierUploads . $nomFichier;
 
                 if (move_uploaded_file($_FILES['fichier_audio']['tmp_name'], $destination)) {
                     $this->repo->ajouterPiste($titre, $description, $nomFichier, $idGenre, $idTag);

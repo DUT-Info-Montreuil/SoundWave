@@ -21,6 +21,6 @@
     </div>
 
     <div class="player-extra">
-        <span>SoundWave — Noir & Violet</span>
+        <span>SoundWave</span>
     </div>
 </footer>
