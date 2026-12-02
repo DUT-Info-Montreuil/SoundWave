@@ -9,56 +9,64 @@ class PisteAjoutVue extends Vue
     {
         $this->debutContenu();
         ?>
-        <h1>Publier un son</h1>
+        <div class="hero-banner">
+            <div>
+                <span class="hero-tag">Nouveau son</span>
+                <h1>Publier un son</h1>
+                <p>Partage ta création avec la communauté SoundWave.</p>
+            </div>
+        </div>
 
         <?php if (!empty($erreurs)): ?>
-        <ul>
+        <ul class="form-erreurs">
             <?php foreach ($erreurs as $erreur): ?>
                 <li><?= e((string) $erreur) ?></li>
             <?php endforeach; ?>
         </ul>
     <?php endif; ?>
 
-        <form method="post" action="index.php?module=piste&amp;action=publier" enctype="multipart/form-data">
+        <form class="form-panel" method="post" action="index.php?module=piste&amp;action=publier" enctype="multipart/form-data">
 
-            <div>
-                <label for="titre">Titre * :</label>
-                <input type="text" name="titre" id="titre" required>
+            <div class="form-group">
+                <label for="titre">Titre *</label>
+                <input class="filter-input" type="text" name="titre" id="titre" required>
             </div>
 
-            <div>
-                <label for="description">Description :</label>
-                <textarea name="description" id="description"></textarea>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea class="filter-input" name="description" id="description" rows="4"></textarea>
             </div>
 
-            <div>
-                <p>Genres * :</p>
-                <?php foreach ($genres as $genre): ?>
-                    <label>
-                        <input type="checkbox" name="genres[]" value="<?= (int) $genre['id_genre'] ?>">
-                        <?= e(ucfirst((string) $genre['nom'])) ?>
-                    </label>
-                <?php endforeach; ?>
-            </div>
-
-            <div>
-                <p>Tags * :</p>
-                <?php foreach ($tags as $tag): ?>
-                    <label>
-                        <input type="checkbox" name="tags[]" value="<?= (int) $tag['id_tag'] ?>">
-                        <?= e(ucfirst((string) $tag['nom'])) ?>
-                    </label>
-                <?php endforeach; ?>
-            </div>
-
-            <div>
-                <div>
-                    <label for="fichier_audio">Fichier audio (MP3 uniquement) * :</label>
-                    <input type="file" name="fichier_audio" id="fichier_audio" accept=".mp3" required>
+            <div class="form-group">
+                <p class="form-label">Genres *</p>
+                <div class="library-chips">
+                    <?php foreach ($genres as $genre): ?>
+                        <label class="choice-chip">
+                            <input type="checkbox" name="genres[]" value="<?= (int) $genre['id_genre'] ?>">
+                            <span><?= e(ucfirst((string) $genre['nom'])) ?></span>
+                        </label>
+                    <?php endforeach; ?>
                 </div>
             </div>
 
-            <button type="submit">Publier</button>
+            <div class="form-group">
+                <p class="form-label">Tags *</p>
+                <div class="library-chips">
+                    <?php foreach ($tags as $tag): ?>
+                        <label class="choice-chip">
+                            <input type="checkbox" name="tags[]" value="<?= (int) $tag['id_tag'] ?>">
+                            <span><?= e(ucfirst((string) $tag['nom'])) ?></span>
+                        </label>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="fichier_audio">Fichier audio (MP3 uniquement) *</label>
+                <input class="filter-input" type="file" name="fichier_audio" id="fichier_audio" accept=".mp3" required>
+            </div>
+
+            <button type="submit" class="btn-filter-submit">Publier</button>
         </form>
         <?php
         $this->afficherPage('SoundWave - Publier un son');

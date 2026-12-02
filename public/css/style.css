@@ -722,4 +722,101 @@ body {
     .player-extra {
         display: none;
     }
+    .form-panel {
+        background-color: rgba(13, 11, 20, 0.65);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-panel);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        max-width: 720px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .form-group label,
+    .form-label {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+    }
+
+    textarea.filter-input {
+        resize: vertical;
+        font-family: inherit;
+    }
+
+    input[type="file"].filter-input {
+        cursor: pointer;
+    }
+
+    input[type="file"]::file-selector-button {
+        background-color: var(--purple);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-pill);
+        padding: 0.35rem 0.9rem;
+        margin-right: 0.75rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    /* Cases à cocher en pastilles */
+    .choice-chip {
+        cursor: pointer;
+    }
+
+    .choice-chip input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .choice-chip span {
+        display: inline-block;
+        background-color: var(--bg-pill);
+        color: var(--text-primary);
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 0.38rem 0.9rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid transparent;
+        transition: background-color 0.15s ease;
+    }
+
+    .choice-chip:hover span {
+        background-color: var(--bg-elevated-hover);
+    }
+
+    .choice-chip input:checked + span {
+        background-color: var(--purple);
+        border-color: var(--purple-light);
+    }
+
+    .choice-chip input:focus-visible + span {
+        outline: 2px solid var(--purple-light);
+        outline-offset: 2px;
+    }
+
+    .form-erreurs {
+        list-style: none;
+        background-color: rgba(239, 68, 68, 0.12);
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        color: #fecaca;
+        border-radius: var(--radius-card);
+        padding: 0.85rem 1rem;
+        font-size: 0.88rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    .btn-filter-submit {
+        align-self: flex-start;
+    }
 }
