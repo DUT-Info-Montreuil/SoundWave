@@ -7,6 +7,9 @@ require_once __DIR__ . '/../Controleur/PisteControleur.php';
 require_once __DIR__ . '/../Vue/UtilisateurVue.php';
 require_once __DIR__ . '/../Modele/UtilisateurRepository.php';
 require_once __DIR__ . '/../Controleur/UtilisateurControleur.php';
+require_once __DIR__ . '/../Vue/GroupeAjoutVue.php';
+require_once __DIR__ . '/../Modele/GroupeRepository.php';
+require_once __DIR__ . '/../Controleur/GroupeControleur.php';
 
 class Routeur{
 
@@ -45,6 +48,17 @@ class Routeur{
                 'validationDeconnexion' => $controleur->validationDeconnexion(),
                 'deconnecter' => $controleur->deconnecter(),
                 default => $this->introuvable()
+            };
+            return;
+        }
+        if ($module === 'groupe') {
+            $groupeRepo = new GroupeRepository();
+            $groupeAjoutVue = new GroupeAjoutVue();
+            $controleur = new GroupeControleur($groupeRepo, $groupeAjoutVue);
+
+            match ($action) {
+                'creer' => $controleur->creer(),
+                default => $this->introuvable(),
             };
             return;
         }
