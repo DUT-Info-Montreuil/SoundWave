@@ -1,10 +1,11 @@
 <?php
 
 require_once __DIR__ . '/../Commun/Vue.php';
+require_once __DIR__ . '/../Commun/Utilitaires.php';
 
 class PisteListeVue extends Vue
 {
-    public function afficher($pistes, $genres, $genreSelectionne)
+    public function afficher($pistes, $genres, $genreSelectionne, $tags, $tagSelectionne)
     {
         $this->debutContenu();
         ?>
@@ -34,16 +35,18 @@ class PisteListeVue extends Vue
                 <option value="">Tous les genres</option>
                 <?php foreach ($genres as $genre): ?>
                     <option value="<?= e((string) $genre) ?>" <?= $genreSelectionne === $genre ? 'selected' : '' ?>>
-                        <?= e((string) $genre) ?>
+                        <?= e(ucfirst((string) $genre)) ?>
                     </option>
                 <?php endforeach; ?>
             </select>
 
             <select name="tag" class="filter-select" aria-label="Tag">
-                <option value disabled selected hidden>Tag ▾</option>
-                <option value="chill" <?= (($_GET['tag'] ?? '') === 'chill') ? 'selected' : '' ?>>#chill</option>
-                <option value="remix" <?= (($_GET['tag'] ?? '') === 'remix') ? 'selected' : '' ?>>#remix</option>
-                <option value="instru" <?= (($_GET['tag'] ?? '') === 'instru') ? 'selected' : '' ?>>#instru</option>
+                <option value ="">Tous les tags</option>
+                <?php foreach ($tags as $tag): ?>
+                    <option value="<?= e((string) $tag) ?>" <?= $tagSelectionne === $tag ? 'selected' : '' ?>>
+                        <?= e(ucfirst((string) $tag)) ?>
+                    </option>
+                <?php endforeach; ?>
             </select>
 
             <button type="submit" class="btn-filter-submit">Filtrer</button>
@@ -59,12 +62,9 @@ class PisteListeVue extends Vue
             <?php else: ?>
                 <ul class="pistes-liste">
                     <?php foreach ($pistes as $piste): ?>
-                        <?php
-                        $initiale = mb_strtoupper(mb_substr((string) $piste['titre'], 0, 1, 'UTF-8'), 'UTF-8');
-                        ?>
                         <li class="piste-row">
                             <div class="piste-cover">
-                                <?= e($initiale !== '' ? $initiale : '♪') ?>
+                                <?= e(Utilitaires::initiale($piste['titre'])) ?>
                             </div>
 
                             <div class="piste-infos">

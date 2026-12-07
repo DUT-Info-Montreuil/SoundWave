@@ -1,26 +1,46 @@
+<?php
+require_once __DIR__ . '/../Utilitaires.php';
+$piste = $contexte['piste'] ?? null
+?>
 <footer class="player-bar">
     <div class="player-now">
-        <span class="player-thumb">♫</span>
-        <div>
-            <div class="player-track-name">SoundWave Player</div>
-            <div>Sélectionnez une piste à écouter</div>
-        </div>
+        <span class="player-thumb">
+            <?php if (isset($piste)) : ?>
+                <?= e(Utilitaires::initiale($piste->getTitre())) ?>
+            <?php else : ?>
+                <?= '♪' ?>
+            <?php endif ?>
+        </span>
+            <?php if (!isset($piste)): ?>
+                <div>
+                    <div class="player-track-name">SoundWave Player</div>
+                    <div>Sélectionnez une piste à écouter</div>
+                </div>
+            <?php endif ?>
     </div>
 
-    <div class="player-controls">
-        <div class="player-buttons">
-            <span>⏮</span>
-            <span class="player-play-btn">▶</span>
-            <span>⏭</span>
+    <?php if (isset($piste)) : ?>
+        <div class="player-controls">
+            <div class="player-buttons">
+                <button>⏮</button>
+                <button onclick="reculer()">⟲</button>
+                <button class="player-play-btn" id="playbutton" onclick="jouer()">▶</button>
+                <button onclick="avancer()">⟳</button>
+                <button>⏭</button>
+            </div>
+            <div class="player-progress">
+                <span id="progression">0:00</span>
+                <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+                <span id="max-duration">0:00</span>
+            </div>
+            <audio id="player" src="../data/pistes/<?= e($piste->getFichier_audio()) ?>"></audio>
         </div>
-        <div class="player-progress">
-            <span>0:00</span>
-            <div class="progress-track"><div class="progress-fill"></div></div>
-            <span>3:00</span>
+        <div class="volume-controls">
+            <div class="volume-void"></div>
+            <div class="volume-track"><div class="volume-fill" id="volume-fill"></div></div>
+            <span id="volume"></span>
         </div>
-    </div>
-
-    <div class="player-extra">
-        <span>SoundWave</span>
-    </div>
+    <?php endif; ?>
 </footer>
+<script src="js/lecteur.js"></script>
+
