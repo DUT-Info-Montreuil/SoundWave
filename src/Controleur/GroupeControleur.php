@@ -18,7 +18,6 @@ class GroupeControleur
 
     public function creer(): void
     {
-        // Redirige vers l'accueil si l'utilisateur n'est pas connecté
         Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
 
         $erreurs = [];

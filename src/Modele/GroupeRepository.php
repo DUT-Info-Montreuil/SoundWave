@@ -25,14 +25,12 @@ class GroupeRepository extends BDD
 
     public function creerGroupe(string $nom, int $idMembre): int
     {
-        // 1. Insertion dans la table groupe
+
         $req = self::$pdo->prepare("INSERT INTO groupe (nom) VALUES (:nom)");
         $req->execute(['nom' => $nom]);
 
-        // Récupération de l'id_groupe créé
         $idGroupe = (int) self::$pdo->lastInsertId();
 
-        // 2. Ajout du créateur dans appartient_groupe en tant qu'administrateur
         $reqMembre = self::$pdo->prepare(
             "INSERT INTO appartient_groupe (id_membre, id_groupe, role)
              VALUES (:id_membre, :id_groupe, 'administrateur')"

@@ -10,28 +10,36 @@ class GroupeAjoutVue extends Vue
     {
         $this->debutContenu();
         ?>
-        <h1>Créer un groupe</h1>
+        <div class="hero-banner">
+            <div>
+                <span class="hero-tag">Communauté</span>
+                <h1>Créer un groupe</h1>
+                <p>Rassemble d'autres artistes et auditeurs autour de ton univers musical.</p>
+            </div>
+        </div>
 
         <?php if (!empty($erreurs)): ?>
-        <ul>
+        <ul class="form-erreurs">
             <?php foreach ($erreurs as $erreur): ?>
                 <li><?= e((string) $erreur) ?></li>
             <?php endforeach; ?>
         </ul>
     <?php endif; ?>
 
-        <form method="post" action="index.php?module=groupe&amp;action=creer">
+        <form class="form-panel" method="post" action="index.php?module=groupe&amp;action=creer">
             <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
 
-            <div>
-                <label for="nom">Nom du groupe * :</label>
-                <input type="text" name="nom" id="nom" required>
+            <div class="form-group">
+                <label for="nom">Nom du groupe *</label>
+                <input class="filter-input" type="text" name="nom" id="nom" required>
             </div>
 
-            <button type="submit">Créer le groupe</button>
+            <button type="submit" class="btn-filter-submit">Créer le groupe</button>
         </form>
 
-        <p><a href="index.php?module=piste&amp;action=liste">Retour</a></p>
+        <p class="lien-retour">
+            <a class="btn-voir" href="index.php?module=piste&amp;action=liste">← Retour</a>
+        </p>
         <?php
         $this->afficherPage('Créer un groupe');
     }
