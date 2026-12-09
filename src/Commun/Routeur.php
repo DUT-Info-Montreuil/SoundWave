@@ -30,6 +30,7 @@ class Routeur{
                 'liste' => $controleur->liste(),
                 'detail' => $controleur->detail(),
                 'liker' => $controleur->liker(),
+                'publier' => $controleur->publier(),
                 default => $this->introuvable(),
             };
             return;
