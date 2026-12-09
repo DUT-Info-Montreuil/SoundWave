@@ -5,7 +5,7 @@ require_once __DIR__ . '/../Commun/Csrf.php';
 
 class PisteAjoutVue extends Vue
 {
-    public function afficher(array $genres, array $tags, array $erreurs = []): void
+    public function afficher(array $genres, array $tags, array $groupes,array $erreurs = []): void
     {
         $this->debutContenu();
         ?>
@@ -26,6 +26,22 @@ class PisteAjoutVue extends Vue
     <?php endif; ?>
 
         <form class="form-panel" method="post" action="index.php?module=piste&amp;action=publier" enctype="multipart/form-data">
+
+            <div>
+                <label for="id_groupe">Publier au nom du groupe * :</label>
+                <?php if (empty($groupes)): ?>
+                    <p>Vous n'appartenez à aucun groupe. <a href="index.php?module=groupe&amp;action=creer">Créer un groupe</a> avant de publier.</p>
+                <?php else: ?>
+                    <select name="id_groupe" id="id_groupe" required>
+                        <option value="">-- Choisir un groupe --</option>
+                        <?php foreach ($groupes as $groupe): ?>
+                            <option value="<?= (int) $groupe['id_groupe'] ?>">
+                                <?= e($groupe['nom']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                <?php endif; ?>
+            </div>
 
             <div class="form-group">
                 <label for="titre">Titre *</label>
