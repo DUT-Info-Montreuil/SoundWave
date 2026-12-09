@@ -103,6 +103,15 @@ class PisteControleur
 
     public function publier(): void
     {
+        if (!isset($_SESSION['id_utilisateur'])) {
+            header('Location: index.php?module=utilisateur&action=formulaireConnexion');
+            exit();
+        }
+
+        $idUtilisateur = (int) $_SESSION['id_utilisateur'];
+        $groupesMembre = $this->repo->groupesDuMembre($idUtilisateur);
+        $idsGroupesAutorises = array_map('intval', array_column($groupesMembre, 'id_groupe'));
+
         $erreurs = [];
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -110,9 +119,15 @@ class PisteControleur
             $description = isset($_POST['description']) ? trim((string) $_POST['description']) : '';
             $genresChoisis = isset($_POST['genres']) && is_array($_POST['genres']) ? $_POST['genres'] : [];
             $tagsChoisis = isset($_POST['tags']) && is_array($_POST['tags']) ? $_POST['tags'] : [];
+            $idGroupe = isset($_POST['id_groupe']) ? (int) $_POST['id_groupe'] : 0;
 
             if ($titre === '') {
                 $erreurs[] = 'Le titre est obligatoire.';
+            }
+            if ($idGroupe <= 0) {
+                $erreurs[] = 'Veuillez sélectionner un groupe.';
+            } elseif (!in_array($idGroupe, $idsGroupesAutorises, true)) {
+                $erreurs[] = 'Vous ne pouvez publier qu\'au nom d\'un groupe dont vous êtes membre.';
             }
             if (empty($genresChoisis)) {
                 $erreurs[] = 'Veuillez choisir un genre.';
@@ -124,7 +139,7 @@ class PisteControleur
             if (!isset($_FILES['fichier_audio']) || $_FILES['fichier_audio']['error'] !== 0) {
                 $erreurs[] = 'Veuillez envoyer un fichier audio.';
             } else {
-                $nomFichier = $_FILES['fichier_audio']['name'];
+                $nomFichier = basename($_FILES['fichier_audio']['name']);
 
                 if (!str_ends_with(strtolower($nomFichier), '.mp3')) {
                     $erreurs[] = 'Seuls les fichiers .mp3 sont autorisés.';
@@ -136,9 +151,9 @@ class PisteControleur
                 $destination = $dossierUploads . $nomFichier;
 
                 if (move_uploaded_file($_FILES['fichier_audio']['tmp_name'], $destination)) {
-                    $this->repo->ajouterPiste($titre, $description, $nomFichier, $genresChoisis, $tagsChoisis);
+                    $this->repo->ajouterPiste($titre, $description, $nomFichier, $genresChoisis, $tagsChoisis, [$idGroupe]);
                     header('Location: index.php?module=piste&action=liste');
-                    exit;
+                    exit();
                 } else {
                     $erreurs[] = 'Impossible d\'enregistrer le fichier.';
                 }
@@ -148,6 +163,6 @@ class PisteControleur
         $genres = $this->repo->tousLesGenresAvecId();
         $tags = $this->repo->tousLesTagsAvecId();
         $ajoutVue = new PisteAjoutVue();
-        $ajoutVue->afficher($genres, $tags, $erreurs);
+        $ajoutVue->afficher($genres, $tags, $groupesMembre, $erreurs);
     }
 }
