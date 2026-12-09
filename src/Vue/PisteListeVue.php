@@ -13,7 +13,6 @@ class PisteListeVue extends Vue
             <div>
                 <span class="hero-tag">À la une sur SoundWave</span>
                 <h1>Découvrir de nouveaux sons</h1>
-                <p><a href="index.php?module=piste&amp;action=publier">Publier un son</a></p>
                 <p>Explorez les dernières pistes publiées sur SoundWave.</p>
             </div>
             <a href="#dernieres-pistes" class="hero-cta">Écouter maintenant</a>
