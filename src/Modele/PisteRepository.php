@@ -119,7 +119,7 @@ class PisteRepository extends BDD{
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function ajouterPiste(string $titre, string $description, string $fichierAudio, array $idsGenres, array $idsTags): void
+    public function ajouterPiste(string $titre, string $description, string $fichierAudio, array $idsGenres, array $idsTags, array $idsGroupes): void
     {
         $piste = self::$pdo->prepare(
             "INSERT INTO piste (titre, description, fichier_audio)
@@ -152,6 +152,17 @@ class PisteRepository extends BDD{
             $tag->execute([
                 'id_piste' => $idPiste,
                 'id_tag' => (int) $idTag
+            ]);
+        }
+
+
+        $auteur = self::$pdo->prepare(
+            "INSERT INTO auteur (id_groupe, id_piste) VALUES (:id_groupe, :id_piste)"
+        );
+        foreach ($idsGroupes as $idGroupe) {
+            $auteur->execute([
+                'id_groupe' => (int) $idGroupe,
+                'id_piste' => $idPiste
             ]);
         }
     }
@@ -251,6 +262,19 @@ class PisteRepository extends BDD{
             'id_membre' => $idMembre,
             'id_piste' => $idPiste,
         ]);
+    }
+
+    public function groupesDuMembre(int $idMembre): array
+    {
+        $requete = self::$pdo->prepare(
+            "SELECT g.id_groupe, g.nom
+         FROM groupe g
+         JOIN appartient_groupe ag USING (id_groupe)
+         WHERE ag.id_membre = :id_membre
+         ORDER BY g.nom ASC"
+        );
+        $requete->execute(['id_membre' => $idMembre]);
+        return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
 
 }
