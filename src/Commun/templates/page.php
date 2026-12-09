@@ -41,7 +41,7 @@
         <a href="index.php?module=utilisateur&action=formulaireInscription" class="btn-ghost">Inscription</a>
         <a href="index.php?module=utilisateur&action=formulaireConnexion" class="btn-purple">Connexion</a>
         <?php else: ?>
-        <a href="index.php?module=piste&action=publier">Publier un son</a>
+        <a href="index.php?module=piste&action=publier" class="btn-purple">Publier un son</a>
         <a href="index.php?module=groupe&action=creer" class="btn-purple">Créer un groupe</a>
         <a href="index.php?module=utilisateur&action=validationDeconnexion" class="btn-deconnexion">Deconnexion</a>
         <?php endif; ?>

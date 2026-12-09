@@ -1,11 +1,10 @@
 <?php
 
 require_once __DIR__ . '/../Commun/Vue.php';
-require_once __DIR__ . '/../Commun/Csrf.php';
 
 class PisteAjoutVue extends Vue
 {
-    public function afficher(array $genres, array $tags, array $groupes,array $erreurs = []): void
+    public function afficher(array $genres, array $tags, array $groupes, array $erreurs = []): void
     {
         $this->debutContenu();
         ?>
@@ -27,16 +26,20 @@ class PisteAjoutVue extends Vue
 
         <form class="form-panel" method="post" action="index.php?module=piste&amp;action=publier" enctype="multipart/form-data">
 
-            <div>
-                <label for="id_groupe">Publier au nom du groupe * :</label>
+            <div class="form-group">
+                <label for="id_groupe">Publier au nom du groupe *</label>
                 <?php if (empty($groupes)): ?>
-                    <p>Vous n'appartenez à aucun groupe. <a href="index.php?module=groupe&amp;action=creer">Créer un groupe</a> avant de publier.</p>
+                    <p class="form-info">
+                        Vous n'appartenez à aucun groupe.
+                        <a class="form-lien" href="index.php?module=groupe&amp;action=creer">Créer un groupe</a>
+                        avant de publier.
+                    </p>
                 <?php else: ?>
-                    <select name="id_groupe" id="id_groupe" required>
+                    <select class="filter-select" name="id_groupe" id="id_groupe" required>
                         <option value="">-- Choisir un groupe --</option>
                         <?php foreach ($groupes as $groupe): ?>
                             <option value="<?= (int) $groupe['id_groupe'] ?>">
-                                <?= e($groupe['nom']) ?>
+                                <?= e((string) $groupe['nom']) ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
