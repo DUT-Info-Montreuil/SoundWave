@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../Commun/BDD.php'; 
+require_once __DIR__ . '/../../Commun/BDD.php'; 
 require_once __DIR__ . '/Piste.php'; 
 
 class PisteRepository extends BDD{

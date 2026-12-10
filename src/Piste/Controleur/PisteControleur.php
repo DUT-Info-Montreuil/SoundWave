@@ -1,26 +1,19 @@
 <?php
 
-require_once __DIR__ . '/../Modele/PisteRepository.php'; 
-require_once __DIR__ . '/../Vue/PisteListeVue.php';
-require_once __DIR__ . '/../Vue/PisteAjoutVue.php';
-require_once __DIR__ . '/../Commun/Csrf.php'; 
-require_once __DIR__ . '/../Vue/PisteDetailVue.php';
+require_once __DIR__ . '/../Modele/PisteRepository.php';
+require_once __DIR__ . '/../../Commun/Csrf.php'; 
+require_once __DIR__ . '/../Vue/PisteVue.php';
 
-class PisteControleur
-{
+class PisteControleur{
     private PisteRepository $repo;
-    private PisteListeVue $vue; 
-    private PisteDetailVue $detailVue;
+    private PisteVue $vue;
 
-    public function __construct(PisteRepository $repo, PisteListeVue $vue, ?PisteDetailVue $detailVue)
-    {
-        $this->repo = $repo; 
+    public function __construct(PisteRepository $repo, PisteVue $vue){
+        $this->repo = $repo;
         $this->vue = $vue;
-        $this->detailVue = $detailVue ?? new PisteDetailVue();
     }
 
-    public function liste(): void
-    {
+    public function afficherListe(): void{
         $genre = isset($_GET['genre']) ? trim((string) $_GET['genre']) : '';
         $tag = isset($_GET['tag']) ? trim((string) $_GET['tag']) : '';
 
@@ -37,11 +30,10 @@ class PisteControleur
             $pistes = $this->repo->dernieresPistes();
         }
 
-        $this->vue->afficher($pistes, $genres, $genre, $tags, $tag);
+        $this->vue->afficherListePiste($pistes, $genres, $genre, $tags, $tag);
     }
 
-    public function detail(): void
-    {
+    public function afficherDetail(): void{
        $id = isset($_GET['id']) ? (int) $_GET['id']: 0;
        if($id <= 0){
            http_response_code(404);
@@ -64,17 +56,10 @@ class PisteControleur
        $nbLikes = $this->repo->nombreLikes($id);
        $idUtilisateur = isset($_SESSION['id_utilisateur']) ? (int) $_SESSION['id_utilisateur'] : null;
        $estLikee = $idUtilisateur !== null ? $this->repo->estLikeePar($id, $idUtilisateur) : false;
-       $this -> detailVue->afficher(
-           $piste,
-           $auteurs,
-           $nbLikes,
-           $estLikee,
-           $idUtilisateur
-       );
+       $this->vue->afficherDetailPiste($piste, $auteurs, $nbLikes, $estLikee, $idUtilisateur);
     }
 
-    public function liker(): void
-    {
+    public function liker(): void{
         if($_SERVER['REQUEST_METHOD'] !== 'POST'){
             http_response_code(405);
             die('Methode HTTP non autorisé');
@@ -101,8 +86,7 @@ class PisteControleur
         exit();
     }
 
-    public function publier(): void
-    {
+    public function publier(): void{
         if (!isset($_SESSION['id_utilisateur'])) {
             header('Location: index.php?module=utilisateur&action=formulaireConnexion');
             exit();
@@ -162,7 +146,6 @@ class PisteControleur
 
         $genres = $this->repo->tousLesGenresAvecId();
         $tags = $this->repo->tousLesTagsAvecId();
-        $ajoutVue = new PisteAjoutVue();
-        $ajoutVue->afficher($genres, $tags, $groupesMembre, $erreurs);
+        $this->vue->afficherAjoutPiste($genres, $tags, $groupesMembre, $erreurs);
     }
 }

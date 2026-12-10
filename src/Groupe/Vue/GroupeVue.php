@@ -1,13 +1,11 @@
 <?php
 
-require_once __DIR__ . '/../Commun/Xss.php';
-require_once __DIR__ . '/../Commun/Csrf.php';
-require_once __DIR__ . '/../Commun/Vue.php';
+require_once __DIR__ . '/../../Commun/Xss.php';
+require_once __DIR__ . '/../../Commun/Csrf.php';
+require_once __DIR__ . '/../../Commun/Vue.php';
 
-class GroupeAjoutVue extends Vue
-{
-    public function afficher(array $erreurs = []): void
-    {
+class GroupeVue extends Vue{
+    public function afficherFormulaireCreation(array $erreurs = []): void{
         $this->debutContenu();
         ?>
         <div class="hero-banner">

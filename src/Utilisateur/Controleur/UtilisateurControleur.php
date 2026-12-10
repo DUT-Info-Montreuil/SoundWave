@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . "/../Commun/Autorisations.php";
+require_once __DIR__ . "/../../Commun/Autorisations.php";
 require_once __DIR__ . "/../Modele/UtilisateurRepository.php";
 require_once __DIR__ . "/../Vue/UtilisateurVue.php";
 

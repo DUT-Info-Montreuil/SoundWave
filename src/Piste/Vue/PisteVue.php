@@ -1,0 +1,251 @@
+<?php
+
+require_once __DIR__ . '/../../Commun/Vue.php';
+
+class PisteVue extends Vue{
+    public function afficherAjoutPiste(array $genres, array $tags, array $groupes, array $erreurs = []): void
+    {
+        $this->debutContenu();
+        ?>
+        <div class="hero-banner">
+            <div>
+                <span class="hero-tag">Nouveau son</span>
+                <h1>Publier un son</h1>
+                <p>Partage ta création avec la communauté SoundWave.</p>
+            </div>
+        </div>
+
+        <?php if (!empty($erreurs)): ?>
+        <ul class="form-erreurs">
+            <?php foreach ($erreurs as $erreur): ?>
+                <li><?= e((string) $erreur) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+
+        <form class="form-panel" method="post" action="index.php?module=piste&amp;action=publier" enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label for="id_groupe">Publier au nom du groupe *</label>
+                <?php if (empty($groupes)): ?>
+                    <p class="form-info">
+                        Vous n'appartenez à aucun groupe.
+                        <a class="form-lien" href="index.php?module=groupe&amp;action=creer">Créer un groupe</a>
+                        avant de publier.
+                    </p>
+                <?php else: ?>
+                    <select class="filter-select" name="id_groupe" id="id_groupe" required>
+                        <option value="">-- Choisir un groupe --</option>
+                        <?php foreach ($groupes as $groupe): ?>
+                            <option value="<?= (int) $groupe['id_groupe'] ?>">
+                                <?= e((string) $groupe['nom']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                <?php endif; ?>
+            </div>
+
+            <div class="form-group">
+                <label for="titre">Titre *</label>
+                <input class="filter-input" type="text" name="titre" id="titre" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea class="filter-input" name="description" id="description" rows="4"></textarea>
+            </div>
+
+            <div class="form-group">
+                <p class="form-label">Genres *</p>
+                <div class="library-chips">
+                    <?php foreach ($genres as $genre): ?>
+                        <label class="choice-chip">
+                            <input type="checkbox" name="genres[]" value="<?= (int) $genre['id_genre'] ?>">
+                            <span><?= e(ucfirst((string) $genre['nom'])) ?></span>
+                        </label>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <p class="form-label">Tags *</p>
+                <div class="library-chips">
+                    <?php foreach ($tags as $tag): ?>
+                        <label class="choice-chip">
+                            <input type="checkbox" name="tags[]" value="<?= (int) $tag['id_tag'] ?>">
+                            <span><?= e(ucfirst((string) $tag['nom'])) ?></span>
+                        </label>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="fichier_audio">Fichier audio (MP3 uniquement) *</label>
+                <input class="filter-input" type="file" name="fichier_audio" id="fichier_audio" accept=".mp3" required>
+            </div>
+
+            <button type="submit" class="btn-filter-submit">Publier</button>
+        </form>
+        <?php
+        $this->afficherPage('SoundWave - Publier un son');
+    }
+
+    public function afficherListePiste($pistes, $genres, $genreSelectionne, $tags, $tagSelectionne)
+    {
+        $this->debutContenu();
+        ?>
+        <section class="hero-banner">
+            <div>
+                <span class="hero-tag">À la une sur SoundWave</span>
+                <h1>Découvrir de nouveaux sons</h1>
+                <p>Explorez les dernières pistes publiées sur SoundWave.</p>
+            </div>
+            <a href="#dernieres-pistes" class="hero-cta">Écouter maintenant</a>
+        </section>
+
+        <form class="search-filters-bar" method="get" action="index.php">
+            <input type="hidden" name="module" value="piste">
+            <input type="hidden" name="action" value="liste">
+
+            <input
+                type="text"
+                name="s"
+                class="filter-input"
+                placeholder="Rechercher : titre, artiste, groupe, tag, genre"
+                value="<?= e((string) ($_GET['s'] ?? '')) ?>"
+            >
+
+            <select name="genre" id="genre" class="filter-select" aria-label="Genre">
+                <option value="">Tous les genres</option>
+                <?php foreach ($genres as $genre): ?>
+                    <option value="<?= e((string) $genre) ?>" <?= $genreSelectionne === $genre ? 'selected' : '' ?>>
+                        <?= e(ucfirst((string) $genre)) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+
+            <select name="tag" class="filter-select" aria-label="Tag">
+                <option value ="">Tous les tags</option>
+                <?php foreach ($tags as $tag): ?>
+                    <option value="<?= e((string) $tag) ?>" <?= $tagSelectionne === $tag ? 'selected' : '' ?>>
+                        <?= e(ucfirst((string) $tag)) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+
+            <button type="submit" class="btn-filter-submit">Filtrer</button>
+        </form>
+
+        <section id="dernieres-pistes">
+            <div class="section-header">
+                <h2 class="section-titre">Dernières pistes publiées</h2>
+            </div>
+
+            <?php if (empty($pistes)): ?>
+                <p class="message-vide">Aucune piste publiée pour le moment</p>
+            <?php else: ?>
+                <ul class="pistes-liste">
+                    <?php foreach ($pistes as $piste): ?>
+                        <li class="piste-row">
+                            <div class="piste-cover">
+                                <?= e(Utilitaires::initiale($piste['titre'])) ?>
+                            </div>
+
+                            <div class="piste-infos">
+                                <a class="piste-titre" href="index.php?module=piste&action=detail&id=<?= (int) $piste['id_piste'] ?>">
+                                    <?= e((string) $piste['titre']) ?>
+                                </a>
+                                <div class="piste-sous-titre">
+                                    <span><?= e((string) $piste['nombre_ecoutes']) ?> écoutes</span>
+                                    <span>•</span>
+                                    <span class="badge-genre"><?= e((string) $piste['date_publication']) ?></span>
+                                </div>
+                            </div>
+
+                            <div class="piste-actions">
+                                <a class="btn-ecouter" href="index.php?module=piste&action=detail&id=<?= (int) $piste['id_piste'] ?>">
+                                    ▶ Écouter
+                                </a>
+                                <a class="btn-voir" href="index.php?module=piste&action=detail&id=<?= (int) $piste['id_piste'] ?>">
+                                    Voir
+                                </a>
+                            </div>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        </section>
+        <?php
+        $this->afficherPage('SoundWave - Accueil');
+    }
+
+    public function afficherDetailPiste(Piste $piste, array $auteurs, int $nbLikes, bool $estLikee, ?int $idUtilisateur): void {
+        $this->debutContenu();
+        $idPiste = $piste->getIdPiste();
+        $nomsAuteurs = array_map(static fn(array $a): string => (string) $a['nom'], $auteurs);
+        $texteAuteurs = !empty($nomsAuteurs) ? implode(', ', $nomsAuteurs) : 'Artiste inconnu';
+        ?>
+        <div>
+            <a href="index.php?module=piste&action=liste" class="btn-voir">← Retour aux pistes</a>
+        </div>
+
+        <section class="hero-banner detail-header">
+            <div class="detail-header-main">
+                <div class="detail-cover"><?= e(Utilitaires::initiale($piste->getTitre())) ?></div>
+                <div>
+                    <span class="hero-tag">Piste audio • Publiée le <?= e($piste->getDate_publication()) ?></span>
+                    <h1><?= e($piste->getTitre()) ?></h1>
+                    <p class="detail-auteurs">Par <strong><?= e($texteAuteurs) ?></strong></p>
+
+                    <div class="detail-badges">
+                        <?php foreach ($piste->getGenres() as $genre): ?>
+                            <span class="badge-genre"><?= e((string) $genre['nom']) ?></span>
+                        <?php endforeach; ?>
+                        <?php foreach ($piste->getTags() as $tag): ?>
+                            <span class="badge-tag">#<?= e((string) $tag['nom']) ?></span>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="detail-card">
+
+            <div class="detail-stats-actions">
+                <div class="detail-stats">
+                    <span>🎧 <strong><?= $piste->getNombre_ecoutes() ?></strong> écoutes</span>
+                    <span>•</span>
+                    <span>♥ <strong><?= $nbLikes ?></strong> J'aime</span>
+                </div>
+
+                <?php if ($idUtilisateur !== null): ?>
+                    <div class="detail-actions-group">
+                        <form method="post" action="index.php?module=piste&action=liker">
+                            <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
+                            <input type="hidden" name="id_piste" value="<?= $idPiste ?>">
+                            <button type="submit" class="<?= $estLikee ? 'btn-purple' : 'btn-voir' ?>">
+                                <?= $estLikee ? '♥ Retirer J\'aime' : ' J\'aime' ?> (<?= $nbLikes ?>)
+                            </button>
+                        </form>
+                    </div>
+                <?php else: ?>
+                    <p class="detail-login-hint">
+                        <a href="index.php?module=utilisateur&action=formulaireConnexion" class="piste-titre">Connectez-vous</a>
+                        pour aimer cette piste.
+                    </p>
+                <?php endif; ?>
+            </div>
+
+            <div class="detail-description">
+                <h3>Description de la piste</h3>
+                <p>
+                    <?= $piste->getDescription() !== null && trim($piste->getDescription()) !== ''
+                        ? nl2br(e($piste->getDescription()))
+                        : 'Aucune description fournie pour cette piste.' ?>
+                </p>
+            </div>
+        </section>
+        <?php
+        $this->afficherPage('SoundWave - ' . $piste->getTitre(), ['piste' => $piste]);
+    }
+}

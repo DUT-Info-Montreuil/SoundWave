@@ -1,16 +1,16 @@
 <?php
 
-require_once __DIR__ . '/../Commun/Autorisations.php';
-require_once __DIR__ . '/../Commun/Csrf.php';
+require_once __DIR__ . '/../../Commun/Autorisations.php';
+require_once __DIR__ . '/../../Commun/Csrf.php';
 require_once __DIR__ . '/../Modele/GroupeRepository.php';
-require_once __DIR__ . '/../Vue/GroupeAjoutVue.php';
+require_once __DIR__ . '/../Vue/GroupeVue.php';
 
 class GroupeControleur
 {
     private GroupeRepository $repo;
-    private GroupeAjoutVue $ajoutVue;
+    private GroupeVue $ajoutVue;
 
-    public function __construct(GroupeRepository $repo, GroupeAjoutVue $ajoutVue)
+    public function __construct(GroupeRepository $repo, GroupeVue $ajoutVue)
     {
         $this->repo = $repo;
         $this->ajoutVue = $ajoutVue;
