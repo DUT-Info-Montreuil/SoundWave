@@ -5,19 +5,16 @@ require_once __DIR__ . '/../../Commun/Csrf.php';
 require_once __DIR__ . '/../Modele/GroupeRepository.php';
 require_once __DIR__ . '/../Vue/GroupeVue.php';
 
-class GroupeControleur
-{
+class GroupeControleur {
     private GroupeRepository $repo;
     private GroupeVue $ajoutVue;
 
-    public function __construct(GroupeRepository $repo, GroupeVue $ajoutVue)
-    {
+    public function __construct(GroupeRepository $repo, GroupeVue $ajoutVue) {
         $this->repo = $repo;
         $this->ajoutVue = $ajoutVue;
     }
 
-    public function creer(): void
-    {
+    public function creer(): void {
         Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
 
         $erreurs = [];
@@ -44,6 +41,6 @@ class GroupeControleur
             }
         }
 
-        $this->ajoutVue->afficher($erreurs);
+        $this->ajoutVue->afficherFormulaireCreation($erreurs);
     }
 }

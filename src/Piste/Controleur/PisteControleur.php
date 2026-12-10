@@ -131,7 +131,7 @@ class PisteControleur{
             }
 
             if (empty($erreurs)) {
-                $dossierUploads = __DIR__ . '/../../data/pistes/';
+                $dossierUploads = __DIR__ . '/../../../data/pistes/';
                 $destination = $dossierUploads . $nomFichier;
 
                 if (move_uploaded_file($_FILES['fichier_audio']['tmp_name'], $destination)) {

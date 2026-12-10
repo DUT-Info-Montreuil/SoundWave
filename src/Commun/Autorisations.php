@@ -22,7 +22,7 @@ class Autorisations extends BDD{
 
     public static function redirigerAccueilSi(bool $conditiondeRedirection):void{
         if($conditiondeRedirection){
-            header('Location: index.php?module=piste&action=liste');
+            header('Location: index.php');
             exit();
         }
     }

@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../../Commun/Vue.php';
+require_once __DIR__ . '/../../Commun/Utilitaires.php';
 
 class PisteVue extends Vue{
     public function afficherAjoutPiste(array $genres, array $tags, array $groupes, array $erreurs = []): void

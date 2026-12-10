@@ -1,8 +1,8 @@
 <?php
 
 require_once __DIR__ . '/../../src/Commun/BDD.php';
-require_once __DIR__ . "/../../src/Modele/Utilisateur.php";
-require_once __DIR__ . "/../../src/Modele/UtilisateurRepository.php";
+require_once __DIR__ . "/../../src/Utilisateur/Modele/Utilisateur.php";
+require_once __DIR__ . "/../../src/Utilisateur/Modele/UtilisateurRepository.php";
 
 $repo = new UtilisateurRepository();
 /*$user = new Utilisateur(0, "nom", "email", "mot_de_passe", "membre");

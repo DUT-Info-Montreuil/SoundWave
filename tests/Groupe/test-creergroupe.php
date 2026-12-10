@@ -1,7 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../../src/Commun/BDD.php';
-require_once __DIR__ . '/../../src/Modele/GroupeRepository.php';
+require_once __DIR__ . '/../../src/Groupe/Modele/GroupeRepository.php';
 
 $repo = new GroupeRepository();
 
