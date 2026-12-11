@@ -1009,3 +1009,160 @@ body {
     background-color: var(--bg-elevated);
     color: var(--text-primary);
 }
+
+.piste-row-likes {
+    grid-template-columns:
+        56px
+        minmax(100px, 1fr)
+        minmax(130px, 2fr)
+        auto
+        auto;
+}
+
+.liste-like {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-like {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.8rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.btn-like:hover {
+    color: var(--purple-bright);
+    transform: scale(1.15);
+}
+
+.btn-like.like-actif {
+    color: var(--purple-bright);
+}
+
+.btn-signaler {
+    background-color: transparent;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 0.42rem 0.9rem;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-signaler:hover {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #ffffff;
+}
+
+.formulaire-signalement {
+    width: 100%;
+    max-width: 720px;
+    overflow-wrap: anywhere;
+}
+
+.formulaire-signalement form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.signalement-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+
+.signalement-champ label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+
+.signalement-champ textarea {
+    min-height: 120px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+
+.signalement-champ small {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.btn-signaler-confirmation {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 0.6rem 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+
+.btn-signaler-confirmation:hover {
+    background-color: #ef4444;
+}
+
+.formulaire-signalement .form-erreurs {
+    list-style: none;
+    background-color: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fecaca;
+    border-radius: var(--radius-card);
+    padding: 0.85rem 1rem;
+    font-size: 0.88rem;
+}
+
+.message-signalement {
+    background-color: var(--purple-soft);
+    color: var(--purple-light);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 1rem;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+
+    .piste-row-likes {
+        grid-template-columns:
+            56px
+            minmax(0, 1fr)
+            auto;
+    }
+
+    .piste-row-likes .piste-sous-titre {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .piste-row-likes .liste-like {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .piste-row-likes .piste-actions {
+        grid-column: 2 / -1;
+    }
+
+}
+

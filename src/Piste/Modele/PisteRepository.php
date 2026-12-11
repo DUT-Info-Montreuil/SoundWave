@@ -1,7 +1,8 @@
+
 <?php
 
-require_once __DIR__ . '/../../Commun/BDD.php'; 
-require_once __DIR__ . '/Piste.php'; 
+require_once __DIR__ . '/../../Commun/BDD.php';
+require_once __DIR__ . '/Piste.php';
 
 class PisteRepository extends BDD{
 
@@ -9,21 +10,24 @@ class PisteRepository extends BDD{
         parent::__construct();
     }
 
-    public function dernieresPistes() : array {
+    public function dernieresPistes(): array {
+
         $requete = self::$pdo->prepare(
             "SELECT
-                    p.id_piste,
-                    p.titre,
-                    p.nombre_ecoutes,
-                    STRFTIME('%d/%m/%Y', p.date_publication) AS date_publication
-                FROM piste p
-                ORDER BY 
-                    p.date_publication DESC, 
-                    p.id_piste DESC
-                LIMIT 10"
+                p.id_piste,
+                p.titre,
+                p.nombre_ecoutes,
+                STRFTIME('%d/%m/%Y', p.date_publication) AS date_publication
+            FROM piste p
+            ORDER BY
+                p.date_publication DESC,
+                p.id_piste DESC
+            LIMIT 10"
         );
+
         $requete->execute();
-        return $requete->fetchAll(PDO::FETCH_ASSOC); 
+
+        return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function findById(int $id): ?Piste
@@ -36,86 +40,110 @@ class PisteRepository extends BDD{
                 p.fichier_audio,
                 p.nombre_ecoutes,
                 p.date_publication
-             FROM piste p
-             WHERE p.id_piste = :id"
+            FROM piste p
+            WHERE p.id_piste = :id"
         );
+
         $requetePiste->execute(['id' => $id]);
+
         $pistesTrouvees = $requetePiste->fetch(PDO::FETCH_ASSOC);
+
         if ($pistesTrouvees === false) {
             return null;
         }
 
         $requeteGenres = self::$pdo->prepare(
             "SELECT genre.nom
-             FROM piste
-             JOIN possede_genre USING (id_piste)
-             JOIN genre USING (id_genre)
-             WHERE piste.id_piste = :id"
+            FROM piste
+            JOIN possede_genre USING (id_piste)
+            JOIN genre USING (id_genre)
+            WHERE piste.id_piste = :id"
         );
+
         $requeteGenres->execute(['id' => $id]);
+
         $pistesTrouvees['genres'] = $requeteGenres->fetchAll(PDO::FETCH_ASSOC);
 
         $requeteTags = self::$pdo->prepare(
             "SELECT tag.nom
-             FROM piste
-             JOIN possede_tag USING (id_piste)
-             JOIN tag USING (id_tag)
-             WHERE piste.id_piste = :id"
+            FROM piste
+            JOIN possede_tag USING (id_piste)
+            JOIN tag USING (id_tag)
+            WHERE piste.id_piste = :id"
         );
+
         $requeteTags->execute(['id' => $id]);
+
         $pistesTrouvees['tags'] = $requeteTags->fetchAll(PDO::FETCH_ASSOC);
 
         return Piste::origin($pistesTrouvees);
     }
 
-    public function auteursDe(Piste $piste) : array {
+    public function auteursDe(Piste $piste): array {
+
         $requete = self::$pdo->prepare(
-            "SELECT
-            groupe.nom
+            "SELECT groupe.nom
             FROM piste
             JOIN auteur USING (id_piste)
             JOIN groupe USING (id_groupe)
             WHERE piste.id_piste = :id"
         );
+
         $requete->execute(['id' => $piste->getIdPiste()]);
+
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function tousLesGenres(): array
     {
-        $requete = self::$pdo->query("SELECT nom FROM genre ORDER BY nom ASC");
+        $requete = self::$pdo->query(
+            "SELECT nom FROM genre ORDER BY nom ASC"
+        );
         return $requete->fetchAll(PDO::FETCH_COLUMN);
     }
+
     public function pistesParGenre(string $genre): array
     {
         $requete = self::$pdo->prepare(
-                "SELECT
-                    p.id_piste,
-                    p.titre,
-                    p.nombre_ecoutes,
-                    STRFTIME('%d/%m/%Y', p.date_publication) AS date_publication
-                FROM piste p
-                JOIN possede_genre USING (id_piste)
-                JOIN genre USING (id_genre)
-                WHERE genre.nom = :genre
-                ORDER BY 
-                    p.date_publication DESC, 
-                    p.id_piste DESC
-                LIMIT 10"
+            "SELECT
+                p.id_piste,
+                p.titre,
+                p.nombre_ecoutes,
+                STRFTIME('%d/%m/%Y', p.date_publication) AS date_publication
+            FROM piste p
+            JOIN possede_genre USING (id_piste)
+            JOIN genre USING (id_genre)
+            WHERE genre.nom = :genre
+            ORDER BY
+                p.date_publication DESC,
+                p.id_piste DESC
+            LIMIT 10"
         );
+
         $requete->execute(['genre' => $genre]);
+
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
-    
+
     public function tousLesGenresAvecId(): array
     {
-        $requete = self::$pdo->query("SELECT id_genre, nom FROM genre ORDER BY nom ASC");
+        $requete = self::$pdo->query(
+            "SELECT id_genre, nom
+            FROM genre
+            ORDER BY nom ASC"
+        );
+
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function tousLesTagsAvecId(): array
     {
-        $requete = self::$pdo->query("SELECT id_tag, nom FROM tag ORDER BY nom ASC");
+        $requete = self::$pdo->query(
+            "SELECT id_tag, nom
+            FROM tag
+            ORDER BY nom ASC"
+        );
+
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
 
@@ -123,54 +151,50 @@ class PisteRepository extends BDD{
     {
         $piste = self::$pdo->prepare(
             "INSERT INTO piste (titre, description, fichier_audio)
-             VALUES (:titre, :description, :fichier_audio)"
+            VALUES (:titre, :description, :fichier_audio)"
         );
-        $piste->execute([
-            'titre' => $titre,
-            'description' => $description,
-            'fichier_audio' => $fichierAudio
-        ]);
 
+        $piste->execute(['titre' => $titre, 'description' => $description, 'fichier_audio' => $fichierAudio]);
 
         $idPiste = (int) self::$pdo->lastInsertId();
 
-
         $genre = self::$pdo->prepare(
-            "INSERT INTO possede_genre (id_piste, id_genre) VALUES (:id_piste, :id_genre)"
+            "INSERT INTO possede_genre (id_piste, id_genre)
+            VALUES (:id_piste, :id_genre)"
         );
+
         foreach ($idsGenres as $idGenre) {
-            $genre->execute([
-                'id_piste' => $idPiste,
-                'id_genre' => (int) $idGenre
-            ]);
+
+            $genre->execute(['id_piste' => $idPiste, 'id_genre' => (int) $idGenre]);
         }
 
         $tag = self::$pdo->prepare(
-                "INSERT INTO possede_tag (id_piste, id_tag) VALUES (:id_piste, :id_tag)"
+            "INSERT INTO possede_tag (id_piste, id_tag)
+            VALUES (:id_piste, :id_tag)"
         );
+
         foreach ($idsTags as $idTag) {
-            $tag->execute([
-                'id_piste' => $idPiste,
-                'id_tag' => (int) $idTag
-            ]);
+
+            $tag->execute(['id_piste' => $idPiste, 'id_tag' => (int) $idTag]);
         }
 
-
         $auteur = self::$pdo->prepare(
-            "INSERT INTO auteur (id_groupe, id_piste) VALUES (:id_groupe, :id_piste)"
+            "INSERT INTO auteur (id_groupe, id_piste)
+            VALUES (:id_groupe, :id_piste)"
         );
+
         foreach ($idsGroupes as $idGroupe) {
-            $auteur->execute([
-                'id_groupe' => (int) $idGroupe,
-                'id_piste' => $idPiste
-            ]);
+
+            $auteur->execute(['id_groupe' => (int) $idGroupe, 'id_piste' => $idPiste]);
         }
     }
 
-
     public function tousLesTags(): array
     {
-        $requete = self::$pdo->query("SELECT nom FROM tag ORDER BY nom ASC");
+        $requete = self::$pdo->query(
+            "SELECT nom FROM tag ORDER BY nom ASC"
+        );
+
         return $requete->fetchAll(PDO::FETCH_COLUMN);
     }
 
@@ -178,20 +202,22 @@ class PisteRepository extends BDD{
     {
         $requete = self::$pdo->prepare(
             "SELECT
-                    p.id_piste,
-                    p.titre,
-                    p.nombre_ecoutes,
-                    STRFTIME('%d/%m/%Y', p.date_publication) AS date_publication
-                FROM piste p
-                JOIN possede_tag USING (id_piste)
-                JOIN tag USING (id_tag)
-                WHERE tag.nom = :tag
-                ORDER BY 
-                    p.date_publication DESC, 
-                    p.id_piste DESC
-                LIMIT 10"
+                p.id_piste,
+                p.titre,
+                p.nombre_ecoutes,
+                STRFTIME('%d/%m/%Y', p.date_publication) AS date_publication
+            FROM piste p
+            JOIN possede_tag USING (id_piste)
+            JOIN tag USING (id_tag)
+            WHERE tag.nom = :tag
+            ORDER BY
+                p.date_publication DESC,
+                p.id_piste DESC
+            LIMIT 10"
         );
+
         $requete->execute(['tag' => $tag]);
+
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
 
@@ -199,51 +225,50 @@ class PisteRepository extends BDD{
     {
         $requete = self::$pdo->prepare(
             "SELECT
-                    p.id_piste,
-                    p.titre,
-                    p.nombre_ecoutes,
-                    STRFTIME('%d/%m/%Y', p.date_publication) AS date_publication
-                FROM piste p
-                JOIN possede_genre USING (id_piste)
-                JOIN genre USING (id_genre)
-                JOIN possede_tag USING (id_piste)
-                JOIN tag USING (id_tag)
-                WHERE genre.nom = :genre AND tag.nom = :tag 
-                ORDER BY 
-                    p.date_publication DESC, 
-                    p.id_piste DESC
-                LIMIT 10"
+                p.id_piste,
+                p.titre,
+                p.nombre_ecoutes,
+                STRFTIME('%d/%m/%Y', p.date_publication) AS date_publication
+            FROM piste p
+            JOIN possede_genre USING (id_piste)
+            JOIN genre USING (id_genre)
+            JOIN possede_tag USING (id_piste)
+            JOIN tag USING (id_tag)
+            WHERE genre.nom = :genre AND tag.nom = :tag
+            ORDER BY
+                p.date_publication DESC,
+                p.id_piste DESC
+            LIMIT 10"
         );
+
         $requete->execute(['genre' => $genre, 'tag' => $tag]);
+
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function incrementerEcoutes(int $idPiste) : void
+    public function incrementerEcoutes(int $idPiste): void
     {
-         $requete = self::$pdo->prepare(
-             "UPDATE piste SET nombre_ecoutes = nombre_ecoutes + 1 WHERE id_piste = :id"
-         );
-         $requete->execute(['id' => $idPiste]);
+        $requete = self::$pdo->prepare(
+            "UPDATE piste SET nombre_ecoutes = nombre_ecoutes + 1WHERE id_piste = :id");
+        $requete->execute(['id' => $idPiste]);
     }
 
     public function nombreLikes(int $idPiste): int
     {
         $requete = self::$pdo->prepare(
-            "SELECT COUNT(*) FROM like_piste WHERE id_piste = :id"
-        );
+            "SELECT COUNT(*) FROM like_piste WHERE id_piste = :id");
+
         $requete->execute(['id' => $idPiste]);
-        return (int) $requete -> fetchColumn();
+
+        return (int) $requete->fetchColumn();
     }
 
     public function estLikeePar(int $idPiste, int $idMembre): bool
     {
         $requete = self::$pdo->prepare(
-            "SELECT 1 FROM like_piste WHERE id_piste = :id_piste AND id_membre = :id_membre"
-        );
-        $requete->execute([
-            'id_piste' => $idPiste,
-            'id_membre' => $idMembre,
-        ]);
+            "SELECT 1 FROM like_piste WHERE id_piste = :id_piste AND id_membre = :id_membre");
+        $requete->execute(['id_piste' => $idPiste, 'id_membre' => $idMembre,]);
+
         return $requete->fetchColumn() !== false;
     }
 
@@ -251,31 +276,44 @@ class PisteRepository extends BDD{
     {
         if ($this->estLikeePar($idPiste, $idMembre)) {
             $requete = self::$pdo->prepare(
-                "DELETE FROM like_piste WHERE id_piste = :id_piste AND id_membre = :id_membre"
-            );
+                "DELETE FROM like_piste WHERE id_piste = :id_piste AND id_membre = :id_membre");
         } else {
             $requete = self::$pdo->prepare(
-                "INSERT INTO like_piste (id_membre, id_piste) VALUES (:id_membre, :id_piste)"
-            );
+                "INSERT INTO like_piste (id_membre, id_piste) VALUES (:id_membre, :id_piste)");
         }
-        $requete->execute([
-            'id_membre' => $idMembre,
-            'id_piste' => $idPiste,
-        ]);
+
+        $requete->execute(['id_membre' => $idMembre, 'id_piste' => $idPiste,]);
     }
 
     public function groupesDuMembre(int $idMembre): array
     {
         $requete = self::$pdo->prepare(
             "SELECT g.id_groupe, g.nom
-         FROM groupe g
-         JOIN appartient_groupe ag USING (id_groupe)
-         WHERE ag.id_membre = :id_membre
-         ORDER BY g.nom ASC"
+            FROM groupe g
+            JOIN appartient_groupe ag USING (id_groupe)
+            WHERE ag.id_membre = :id_membre
+            ORDER BY g.nom ASC"
         );
+
         $requete->execute(['id_membre' => $idMembre]);
+
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function signalerPiste(int $idPiste, int $idMembre, string $raison): bool
+    {
+        $requete = self::$pdo->prepare(
+            "INSERT INTO signalement_piste
+                (id_membre, id_piste, raison)
+            VALUES
+                (:id_membre, :id_piste, :raison)
+            ON CONFLICT (id_membre, id_piste)
+            DO NOTHING"
+        );
+
+        $requete->execute(['id_membre' => $idMembre, 'id_piste' => $idPiste, 'raison' => $raison]);
+        return $requete->rowCount() === 1;
+    }
 }
+
 ?>

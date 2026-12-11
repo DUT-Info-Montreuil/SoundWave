@@ -20,6 +20,7 @@ class PisteRouteur{
             'detail' => $this->controleur->afficherDetail(),
             'liker' => $this->controleur->liker(),
             'publier' => $this->controleur->publier(),
+            'signaler' => $this->controleur->signaler(),
             default => $this->controleur->afficherListe()
         };
     }
