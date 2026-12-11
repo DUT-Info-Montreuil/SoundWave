@@ -9,7 +9,7 @@ class UtilisateurVue extends Vue{
 		$this->debutContenu();
 		?>
         <section class="section-forms">
-            <form method="post" enctype="multipart/form-data" action="index.php?module=visiteur&action=inscrire" class="form-inscription">
+            <form method="post" enctype="multipart/form-data" action="index.php?module=utilisateur&action=inscrire" class="form-inscription">
                 <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
                 <div class="div-nom">
                     <label for="nom">Nom : </label>
@@ -36,7 +36,7 @@ class UtilisateurVue extends Vue{
 		$this->debutContenu();
 		?>
         <section class="section-forms">
-            <form method="post" enctype="multipart/form-data" action="index.php?module=visiteur&action=connecter" class="form-connexion">
+            <form method="post" enctype="multipart/form-data" action="index.php?module=utilisateur&action=connecter" class="form-connexion">
                 <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
                 <div class="div-email">
                     <label for="email">Email : </label>
@@ -59,7 +59,7 @@ class UtilisateurVue extends Vue{
         $this->debutContenu();
         ?>
         <section class="section-forms">
-            <form method="post" enctype="multipart/form-data" action="index.php?module=visiteur&action=deconnecter" class="form-deconnexion">
+            <form method="post" enctype="multipart/form-data" action="index.php?module=utilisateur&action=deconnecter" class="form-deconnexion">
                 <div class="div-submit">
                     <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
                     <button type="submit" class="btn-deconnexion">Se Déconnecter</button>

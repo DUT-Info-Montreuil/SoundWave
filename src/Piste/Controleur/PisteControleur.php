@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../Modele/PisteRepository.php';
 require_once __DIR__ . '/../../Commun/Csrf.php'; 
 require_once __DIR__ . '/../Vue/PisteVue.php';
+require_once __DIR__ . "/../../Commun/Autorisations.php";
 
 class PisteControleur{
     private PisteRepository $repo;
@@ -60,6 +61,8 @@ class PisteControleur{
     }
 
     public function liker(): void{
+        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
+
         if($_SERVER['REQUEST_METHOD'] !== 'POST'){
             http_response_code(405);
             die('Methode HTTP non autorisé');
@@ -68,11 +71,6 @@ class PisteControleur{
         if(!csrf::verifierValeur($_POST['csrf'] ?? null)){
             http_response_code(403);
             die('Jeton CSRF invalide');
-        }
-
-        if(!isset($_SESSION['id_utilisateur'])){
-            header('Location: index.php?module=utilisateur&action=formulaireConnexion');
-            exit();
         }
 
         $idPiste = isset($_POST['id_piste']) ? (int) $_POST['id_piste']: 0;
@@ -87,10 +85,7 @@ class PisteControleur{
     }
 
     public function publier(): void{
-        if (!isset($_SESSION['id_utilisateur'])) {
-            header('Location: index.php?module=utilisateur&action=formulaireConnexion');
-            exit();
-        }
+        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
 
         $idUtilisateur = (int) $_SESSION['id_utilisateur'];
         $groupesMembre = $this->repo->groupesDuMembre($idUtilisateur);

@@ -16,10 +16,19 @@ class Autorisations extends BDD{
         return self::$instance;
     }
 
+    /**
+     * Vérifie si l'utilisateur est connecté.
+     * @return bool Vrai si l'utilisateur est connecté, sinon Faux.
+     */
     public static function estConnecté():bool{
         return (isset($_SESSION['jeton']) && isset($_SESSION['id_utilisateur']));
     }
 
+    /**
+     * Redirige la personne à "index.php" si la condition est validé.
+     * @param bool $conditiondeRedirection condition à valider pour la redirection
+     * @return void
+     */
     public static function redirigerAccueilSi(bool $conditiondeRedirection):void{
         if($conditiondeRedirection){
             header('Location: index.php');
@@ -27,6 +36,10 @@ class Autorisations extends BDD{
         }
     }
 
+    /**
+     * Vérifie si l'utilisateur est connecté et s'il est Administrateur.
+     * @return bool Vrai si l'utilisateur est connecté et s'il est un Administrateur, sinon Faux.
+     */
     public static function estConnectéEnAdmin():bool{
         if(self::estConnecté()){
             $requete = self::getInstance()::$pdo->prepare("SELECT * FROM membre WHERE id_membre = ?");

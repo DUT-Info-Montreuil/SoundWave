@@ -42,7 +42,7 @@ class UtilisateurControleur {
 
         $utilisateurNouv = new Utilisateur(0, $nom, $email, $mot_de_passe, 'membre');
         $this->userRepo->inscrire($utilisateurNouv);
-        header('Location: index.php?module=visiteur&action=formulaireConnexion');
+        header('Location: index.php?module=utilisateur&action=formulaireConnexion');
         exit();
 	}
 

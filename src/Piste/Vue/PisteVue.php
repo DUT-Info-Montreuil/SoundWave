@@ -232,7 +232,7 @@ class PisteVue extends Vue{
                 <?php else: ?>
                     <p class="detail-login-hint">
                         <a href="index.php?module=utilisateur&action=formulaireConnexion" class="piste-titre">Connectez-vous</a>
-                        pour aimer cette piste.
+                        pour aimer ou commenter cette piste.
                     </p>
                 <?php endif; ?>
             </div>
@@ -244,6 +244,19 @@ class PisteVue extends Vue{
                         ? nl2br(e($piste->getDescription()))
                         : 'Aucune description fournie pour cette piste.' ?>
                 </p>
+            </div>
+        </section>
+        <section class="detail-card">
+            <div class="div-publier-commentaire">
+                <form method="post" enctype="multipart/form-data" action="index.php?module=commentaire&action=publier" class="form-commentaire">
+                    <input type="hidden" name="id_membre" value="<?= $_SESSION['id_utilisateur'] ?>">
+                    <input type="hidden" name="id_piste" value="<?= $_GET['id'] ?>">
+                    <div class="div-contenu-commentaire">
+                        <label for="contenu" class="label-commentaire" >Commentaire : </label>
+                        <input type="text" name="contenu" class="input-commentaire" id="contenu" required>
+                        <button type="submit" class="submit-commentaire btn-purple">Publier</button>
+                    </div>
+                </form>
             </div>
         </section>
         <?php

@@ -167,7 +167,6 @@ class PisteRepository extends BDD{
         }
     }
 
-
     public function tousLesTags(): array
     {
         $requete = self::$pdo->query("SELECT nom FROM tag ORDER BY nom ASC");

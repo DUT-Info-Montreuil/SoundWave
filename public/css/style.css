@@ -749,7 +749,7 @@ body {
     width: 100%;
 }
 
-.form-connexion input, .form-inscription input{
+.form-connexion input, .form-inscription input, .form-commentaire input{
     width: 100%;
     padding: 0.5rem;
     color: var(--text-primary);
@@ -761,6 +761,32 @@ body {
 .form-connexion>.div-submit, .form-inscription>.div-submit{
     display: flex;
     justify-content: center;
+}
+
+.form-commentaire input{
+    width: 99%;
+    background-color: rgba(0,0,0,0.3);
+}
+
+.div-contenu-commentaire{
+    display: inline-grid;
+    grid-auto-flow:column;
+    grid-template-areas:
+    "label-commentaire label-commentaire"
+    "input-commentaire submit-commentaire";
+    grid-template-columns: 9fr 1fr;
+    column-gap: 3px;
+    width: 100%;
+}
+
+.div-contenu-commentaire .label-commentaire{
+    grid-area: label-commentaire;
+}
+.div-contenu-commentaire .input-commentaire{
+    grid-area: input-commentaire;
+}
+.div-contenu-commentaire .submit-commentaire{
+    grid-area: submit-commentaire;
 }
 
 @media (max-width: 960px) {
