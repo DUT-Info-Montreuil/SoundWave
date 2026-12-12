@@ -20,7 +20,6 @@ class CommentaireRouteur
         $action = $_GET["action"] ?? null;
 
         match ($action) {
-            //'formulaireCommentaire' => $this->controleur->formulaireCommentaire(),
             'publier' => $this->controleur->publier(),
             default => Autorisations::redirigerAccueilSi(true)
         };

@@ -11,12 +11,12 @@ $piste = $contexte['piste'] ?? null
                 <?= '♪' ?>
             <?php endif ?>
         </span>
-            <?php if (!isset($piste)): ?>
-                <div>
-                    <div class="player-track-name">SoundWave Player</div>
-                    <div>Sélectionnez une piste à écouter</div>
-                </div>
-            <?php endif ?>
+        <?php if (!isset($piste)): ?>
+            <div>
+                <div class="player-track-name">SoundWave Player</div>
+                <div>Sélectionnez une piste à écouter</div>
+            </div>
+        <?php endif ?>
     </div>
 
     <?php if (isset($piste)) : ?>

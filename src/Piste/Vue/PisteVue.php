@@ -180,7 +180,7 @@ class PisteVue extends Vue{
         $this->afficherPage('SoundWave - Accueil');
     }
 
-    public function afficherDetailPiste(Piste $piste, array $auteurs, int $nbLikes, bool $estLikee, ?int $idUtilisateur): void {
+    public function afficherDetailPiste(Piste $piste, array $auteurs, int $nbLikes, bool $estLikee, array $commentaires): void {
         $this->debutContenu();
         $idPiste = $piste->getIdPiste();
         $nomsAuteurs = array_map(static fn(array $a): string => (string) $a['nom'], $auteurs);
@@ -219,7 +219,7 @@ class PisteVue extends Vue{
                     <span>♥ <strong><?= $nbLikes ?></strong> J'aime</span>
                 </div>
 
-                <?php if ($idUtilisateur !== null): ?>
+                <?php if (isset($_SESSION['id_utilisateur'])): ?>
                     <div class="detail-actions-group">
                         <form method="post" action="index.php?module=piste&action=liker">
                             <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
@@ -236,7 +236,6 @@ class PisteVue extends Vue{
                     </p>
                 <?php endif; ?>
             </div>
-
             <div class="detail-description">
                 <h3>Description de la piste</h3>
                 <p>
@@ -246,17 +245,36 @@ class PisteVue extends Vue{
                 </p>
             </div>
         </section>
+        <?php if (isset($_SESSION['id_utilisateur'])): ?>
         <section class="detail-card">
             <div class="div-publier-commentaire">
                 <form method="post" enctype="multipart/form-data" action="index.php?module=commentaire&action=publier" class="form-commentaire">
+                    <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
                     <input type="hidden" name="id_membre" value="<?= $_SESSION['id_utilisateur'] ?>">
                     <input type="hidden" name="id_piste" value="<?= $_GET['id'] ?>">
-                    <div class="div-contenu-commentaire">
+                    <div class="div-nv-contenu-commentaire">
                         <label for="contenu" class="label-commentaire" >Commentaire : </label>
                         <input type="text" name="contenu" class="input-commentaire" id="contenu" required>
                         <button type="submit" class="submit-commentaire btn-purple">Publier</button>
                     </div>
                 </form>
+            </div>
+        </section>
+        <?php endif;?>
+        <section class="detail-card">
+            <h1>Commentaires - <?= count($commentaires)?></h1>
+            <div class="div-liste-commentaires">
+                <?php foreach ($commentaires as $commentaire): ?>
+                    <div class="div-commentaire">
+                        <div class="div-info-commentaire">
+                            <a href="" class="profil-membre-commentaire">@<?= e((string) $commentaire['nom_utilisateur'])?></a>
+                            <p class="date-commentaire"><<?= e((string) $commentaire['date_publication'])?>></p>
+                        </div>
+                        <div class="div-contenu-commentaire">
+                            <p class="contenu-commentaire"><?= e((string) $commentaire['contenu'])?></p>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
             </div>
         </section>
         <?php

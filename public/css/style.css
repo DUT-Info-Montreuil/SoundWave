@@ -768,25 +768,78 @@ body {
     background-color: rgba(0,0,0,0.3);
 }
 
-.div-contenu-commentaire{
+.div-nv-contenu-commentaire{
     display: inline-grid;
     grid-auto-flow:column;
     grid-template-areas:
     "label-commentaire label-commentaire"
     "input-commentaire submit-commentaire";
     grid-template-columns: 9fr 1fr;
-    column-gap: 3px;
+    row-gap: 5px;
     width: 100%;
 }
 
-.div-contenu-commentaire .label-commentaire{
+.div-nv-contenu-commentaire .label-commentaire{
     grid-area: label-commentaire;
 }
-.div-contenu-commentaire .input-commentaire{
+.div-nv-contenu-commentaire .input-commentaire{
     grid-area: input-commentaire;
 }
-.div-contenu-commentaire .submit-commentaire{
+.div-nv-contenu-commentaire .submit-commentaire{
     grid-area: submit-commentaire;
+}
+
+.div-liste-commentaires{
+    display: grid;
+    grid-auto-flow:row;
+    gap: 5px;
+}
+
+.div-commentaire{
+    width: 100%;
+    padding-inline: 1rem;
+    padding-block: 0.3rem;
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-elevated);
+
+    display: grid;
+    grid-auto-flow:row;
+    grid-template-areas:
+    "div-info-commentaire"
+    "div-contenu-commentaire";
+    row-gap: 5px;
+}
+
+.div-commentaire .div-info-commentaire{
+    grid-area: div-info-commentaire;
+}
+
+.div-commentaire .div-contenu-commentaire{
+    grid-area: div-contenu-commentaire;
+}
+
+.div-info-commentaire{
+    display: inline-flex;
+    column-gap: 5px;
+    justify-items: center;
+}
+
+.profil-membre-commentaire{
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.date-commentaire{
+    font-size: 0.5rem;
+    align-self: center;
+    color:grey;
+}
+
+.div-contenu-commentaire{
+    padding-left: 15px;
+    width: 99%;
 }
 
 @media (max-width: 960px) {

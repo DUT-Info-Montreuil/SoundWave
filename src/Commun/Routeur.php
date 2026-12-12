@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../Piste/PisteRouteur.php';
 require_once __DIR__ . '/../Utilisateur/UtilisateurRouteur.php';
 require_once __DIR__ . '/../Groupe/GroupeRouteur.php';
+require_once __DIR__ . '/../Commentaire/CommentaireRouteur.php';
 
 class Routeur{
 
@@ -17,6 +18,10 @@ class Routeur{
             case 'groupe':
                 $groupeRouteur = new GroupeRouteur();
                 $groupeRouteur->router();
+                break;
+            case 'commentaire':
+                $commentaireRouteur = new CommentaireRouteur();
+                $commentaireRouteur->router();
                 break;
             default:
                 $pisteRouteur = new PisteRouteur();

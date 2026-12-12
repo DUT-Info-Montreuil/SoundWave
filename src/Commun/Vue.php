@@ -9,9 +9,15 @@ abstract class Vue
         ob_start();
     }
 
-    protected function afficherPage(string $titre, array $contexte = [])
+    protected function finContenu():false|string
     {
         $contenu = ob_get_clean();
+        return $contenu;
+    }
+
+    protected function afficherPage(string $titre, array $contexte = [])
+    {
+        $contenu = $this->finContenu();
         Template::afficher($titre, $contenu, $contexte);
     }
 }

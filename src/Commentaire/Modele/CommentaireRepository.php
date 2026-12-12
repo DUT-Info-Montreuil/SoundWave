@@ -10,12 +10,25 @@ class CommentaireRepository extends BDD{
         parent::__construct();
     }
 
+    /**
+     * Retourne un commentaire (Objet)
+     * @param int $id_commentaire
+     * @return Commentaire|null
+     */
     public function findById(int $id_commentaire):?Commentaire {
         $requete = self::$pdo->prepare("SELECT * FROM commentaire WHERE id_commentaire=?");
         $requete->execute([$id_commentaire]);
         $commentaire = $requete->fetch(PDO::FETCH_ASSOC);
 
         return $commentaire === false ? null : Commentaire::origin($commentaire);
+    }
+
+    public function findListeByPiste(int $id_piste):array {
+        $requete = self::$pdo->prepare("SELECT c.id_commentaire, c.contenu, c.id_membre, c.id_piste, c.date_publication, m.nom AS nom_utilisateur FROM commentaire c INNER JOIN membre m USING(id_membre) WHERE id_piste=?");
+        $requete->execute([$id_piste]);
+        $commentaires = $requete->fetchAll(PDO::FETCH_ASSOC);
+
+        return $commentaires;
     }
 
     /**
