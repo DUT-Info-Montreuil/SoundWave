@@ -277,5 +277,41 @@ class PisteRepository extends BDD{
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function pistesDuMembre(int $idMembre): array
+    {
+        $requete = self::$pdo->prepare(
+            "SELECT DISTINCT
+                p.id_piste,
+                p.titre,
+                p.fichier_audio,
+                p.nombre_ecoutes,
+                STRFTIME('%d/%m/%Y', p.date_publication) AS date_publication,
+                g.nom AS nom_groupe
+             FROM piste p
+             JOIN auteur a USING (id_piste)
+             JOIN groupe g USING (id_groupe)
+             JOIN appartient_groupe ag USING (id_groupe)
+             WHERE ag.id_membre = :id_membre
+             ORDER BY p.date_publication DESC, p.id_piste DESC"
+        );
+        $requete->execute(['id_membre' => $idMembre]);
+        return $requete->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function estAuteurDeLaPiste(int $idPiste, int $idMembre): bool
+    {
+        $requete = self::$pdo->prepare(
+            "SELECT 1
+             FROM auteur a
+             JOIN appartient_groupe ag USING (id_groupe)
+             WHERE a.id_piste = :id_piste AND ag.id_membre = :id_membre"
+        );
+        $requete->execute([
+            'id_piste' => $idPiste,
+            'id_membre' => $idMembre
+        ]);
+        return $requete->fetchColumn() !== false;
+    }
+
 }
 ?>
