@@ -4,15 +4,15 @@ require_once __DIR__ . '/../Modele/PisteRepository.php';
 require_once __DIR__ . '/../../Commun/Csrf.php'; 
 require_once __DIR__ . '/../Vue/PisteVue.php';
 require_once __DIR__ . "/../../Commun/Autorisations.php";
-require_once __DIR__ . '/../../Commentaire/Modele/CommentaireRepository.php';
+require_once __DIR__ . '/../../Commentaire/Controleur/CommentaireControleur.php';
 
 class PisteControleur{
     private PisteRepository $repo;
     private PisteVue $vue;
 
-    public function __construct(PisteRepository $repo, PisteVue $vue){
-        $this->repo = $repo;
-        $this->vue = $vue;
+    public function __construct(){
+        $this->repo = new PisteRepository();
+        $this->vue = new PisteVue();
     }
 
     public function afficherListe(): void{
@@ -59,8 +59,8 @@ class PisteControleur{
 
        $estLikee = Autorisations::estConnecté() && $this->repo->estLikeePar($id, $_SESSION['id_utilisateur']);
        //Créer un Commentaire Repository uniquement pour enregistrer les commentaires.
-       $commentaires = (new CommentaireRepository())->findListeByPiste($piste->getIdPiste());
-       $this->vue->afficherDetailPiste($piste, $auteurs, $nbLikes, $estLikee, $commentaires);
+       $sectionCommentaires = (new CommentaireControleur())->stringListeCommenaires($piste->getIdPiste());
+       $this->vue->afficherDetailPiste($piste, $auteurs, $nbLikes, $estLikee, $sectionCommentaires);
     }
 
     public function liker(): void{

@@ -10,10 +10,15 @@ class CommentaireControleur
     private CommentaireRepository $repo;
     private CommentaireVue $vue;
 
-    public function __construct(CommentaireRepository $repo, CommentaireVue $vue)
+    public function __construct()
     {
-        $this->repo = $repo;
-        $this->vue = $vue;
+        $this->repo = new CommentaireRepository();
+        $this->vue = new CommentaireVue();
+    }
+
+    public function stringListeCommenaires(int $id_piste):string
+    {
+        return $this->vue->afficherCommentaires($this->repo->findListeByPiste($id_piste));
     }
 
     public function publier(){

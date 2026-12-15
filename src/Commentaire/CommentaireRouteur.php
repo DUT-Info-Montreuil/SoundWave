@@ -12,7 +12,7 @@ class CommentaireRouteur
 
     public function __construct()
     {
-        $this->controleur = new CommentaireControleur(new CommentaireRepository(), new CommentaireVue());
+        $this->controleur = new CommentaireControleur();
     }
 
     public function router(): void

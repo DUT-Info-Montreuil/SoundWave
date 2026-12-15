@@ -8,7 +8,7 @@ class GroupeRouteur {
     private GroupeControleur $controleur;
 
     public function __construct() {
-        $this->controleur = new GroupeControleur(new GroupeRepository(), new GroupeVue());
+        $this->controleur = new GroupeControleur();
     }
 
     public function router(): void {

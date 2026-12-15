@@ -180,7 +180,7 @@ class PisteVue extends Vue{
         $this->afficherPage('SoundWave - Accueil');
     }
 
-    public function afficherDetailPiste(Piste $piste, array $auteurs, int $nbLikes, bool $estLikee, array $commentaires): void {
+    public function afficherDetailPiste(Piste $piste, array $auteurs, int $nbLikes, bool $estLikee, string $sectionCommentaires): void {
         $this->debutContenu();
         $idPiste = $piste->getIdPiste();
         $nomsAuteurs = array_map(static fn(array $a): string => (string) $a['nom'], $auteurs);
@@ -261,22 +261,7 @@ class PisteVue extends Vue{
             </div>
         </section>
         <?php endif;?>
-        <section class="detail-card">
-            <h1>Commentaires - <?= count($commentaires)?></h1>
-            <div class="div-liste-commentaires">
-                <?php foreach ($commentaires as $commentaire): ?>
-                    <div class="div-commentaire">
-                        <div class="div-info-commentaire">
-                            <a href="" class="profil-membre-commentaire">@<?= e((string) $commentaire['nom_utilisateur'])?></a>
-                            <p class="date-commentaire"><<?= e((string) $commentaire['date_publication'])?>></p>
-                        </div>
-                        <div class="div-contenu-commentaire">
-                            <p class="contenu-commentaire"><?= e((string) $commentaire['contenu'])?></p>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-        </section>
+        <?= $sectionCommentaires ?>
         <?php
         $this->afficherPage('SoundWave - ' . $piste->getTitre(), ['piste' => $piste]);
     }

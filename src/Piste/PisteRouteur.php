@@ -9,7 +9,7 @@ class PisteRouteur{
     private PisteControleur $controleur;
 
     public function __construct(){
-        $this->controleur = new PisteControleur(new PisteRepository(), new PisteVue());
+        $this->controleur = new PisteControleur();
     }
 
     public function router(): void{

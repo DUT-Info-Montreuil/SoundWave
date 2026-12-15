@@ -8,7 +8,7 @@ class UtilisateurRouteur {
 	private UtilisateurControleur $controleur;
 
 	public function __construct() {
-		$this->controleur = new UtilisateurControleur(new UtilisateurRepository(), new UtilisateurVue());
+		$this->controleur = new UtilisateurControleur();
 	}
 
 	public function router(): void {

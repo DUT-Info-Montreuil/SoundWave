@@ -9,9 +9,9 @@ class GroupeControleur {
     private GroupeRepository $repo;
     private GroupeVue $ajoutVue;
 
-    public function __construct(GroupeRepository $repo, GroupeVue $ajoutVue) {
-        $this->repo = $repo;
-        $this->ajoutVue = $ajoutVue;
+    public function __construct() {
+        $this->repo = new GroupeRepository();
+        $this->ajoutVue = new GroupeVue();
     }
 
     public function creer(): void {

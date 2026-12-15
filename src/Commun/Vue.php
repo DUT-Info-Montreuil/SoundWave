@@ -9,9 +9,11 @@ abstract class Vue
         ob_start();
     }
 
-    protected function finContenu():false|string
+    protected function finContenu():string
     {
         $contenu = ob_get_clean();
+        if ($contenu === false)
+            $contenu = '';
         return $contenu;
     }
 

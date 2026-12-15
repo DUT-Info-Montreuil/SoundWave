@@ -9,9 +9,9 @@ class UtilisateurControleur {
 	private UtilisateurRepository $userRepo;
 	private UtilisateurVue $userView;
 
-	public function __construct(UtilisateurRepository $userRepo, UtilisateurVue $userView) {
-		$this->userRepo=$userRepo;
-		$this->userView=$userView;
+	public function __construct() {
+		$this->userRepo=new UtilisateurRepository();
+		$this->userView=new UtilisateurVue();
 	}
 
 	public function formulaireInscription(): void {
