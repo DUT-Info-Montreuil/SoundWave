@@ -80,4 +80,61 @@ class CommentaireControleur
         header('Location: index.php?module=piste&action=detail&id='.$id_piste);
         exit();
     }
+
+    public function signaler(): void{
+
+        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
+
+        $idCommentaire = filter_var($_GET['id_commentaire'] ?? null, FILTER_VALIDATE_INT);
+
+        if (!$idCommentaire || $idCommentaire <= 0) {
+            http_response_code(404);
+            die('Commentaire introuvable');
+        }
+
+        $commentaire = $this->repo->findById($idCommentaire);
+
+        if ($commentaire === null) {
+            http_response_code(404);
+            die('Commentaire introuvable');
+        }
+
+        if (!in_array($_SERVER['REQUEST_METHOD'], ['GET', 'POST'], true)) {
+            http_response_code(405);
+            die('Mauvaise méthode HTTP');
+        }
+        $idUtilisateur = (int) $_SESSION['id_utilisateur'];
+        $erreurs = [];
+        $raison = '';
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            if (!Csrf::verifierValeur($_POST['csrf'] ?? null)) {
+                http_response_code(403);
+                die('Jeton CSRF invalide');
+            }
+            $raison = is_string($_POST['raison'] ?? null) ? trim($_POST['raison']) : '';
+            if ($raison === '') {
+                $erreurs[] = 'Le motif du signalement est obligatoire.';
+            } elseif (mb_strlen($raison, 'UTF-8') > 500) {
+                $erreurs[] = 'Le motif ne doit pas dépasser 500 caractères.';
+            }
+
+            if (empty($erreurs)) {
+                $enregistre = $this->repo->signalerCommentaire($idCommentaire, $idUtilisateur, $raison
+                );
+                if ($enregistre) {
+                    $_SESSION['message_signalement_commentaire'] = 'Votre signalement a bien été enregistré.';
+                } else {
+                    $_SESSION['message_signalement_commentaire'] = 'Vous avez déjà signalé ce commentaire.';
+                }
+                header('Location: index.php?module=piste&action=detail&id=' . $commentaire->getId_piste() . '#commentaires');
+                exit();
+            }
+        }
+        $this->vue->afficherFormulaireSignalement(
+            $commentaire,
+            $erreurs,
+            $raison
+        );
+    }
 }

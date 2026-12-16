@@ -95,4 +95,14 @@ class CommentaireRepository extends BDD{
             'id_commentaire' => $commentaire->getId_commentaire()
         ]);
     }
+    public function signalerCommentaire(int $idCommentaire, int $idMembre, string $raison): bool{
+        $requete = self::$pdo->prepare(
+            "INSERT INTO signalement_commentaire (id_membre, id_commentaire, raison)
+             VALUES (:id_membre, :id_commentaire, :raison)
+             ON CONFLICT (id_membre, id_commentaire)
+             DO NOTHING"
+        );
+        $requete->execute(['id_membre' => $idMembre, 'id_commentaire' => $idCommentaire, 'raison' => $raison]);
+        return $requete->rowCount() === 1;
+    }
 }

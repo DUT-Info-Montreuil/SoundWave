@@ -21,6 +21,7 @@ class CommentaireRouteur
             'publier' => $this->controleur->publier(),
             'validationSuppression' => $this->controleur->afficherValidationSuppression(),
             'supprimerCommentaire' => $this->controleur->supprimerCommentaire(),
+            'signaler' => $this->controleur->signaler(),
             default => Autorisations::redirigerAccueilSi(true)
         };
     }
