@@ -249,4 +249,52 @@ class PisteVue extends Vue{
         <?php
         $this->afficherPage('SoundWave - ' . $piste->getTitre(), ['piste' => $piste]);
     }
+    public function afficherMesPistes(array $pistes): void
+    {
+        $this->debutContenu();
+        ?>
+        <h1>Mes pistes publiées</h1>
+
+        <?php if (empty($pistes)): ?>
+        <p>Vous n'avez encore publié aucune piste.</p>
+        <p><a href="index.php?module=piste&amp;action=publier">Publier un son</a></p>
+    <?php else: ?>
+        <table>
+            <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Groupe</th>
+                <th>Date de publication</th>
+                <th>Écoutes</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($pistes as $piste): ?>
+                <tr>
+                    <td>
+                        <a href="index.php?module=piste&amp;action=detail&amp;id=<?= (int) $piste['id_piste'] ?>">
+                            <?= e($piste['titre']) ?>
+                        </a>
+                    </td>
+                    <td><?= e($piste['nom_groupe']) ?></td>
+                    <td><?= e($piste['date_publication']) ?></td>
+                    <td><?= (int) $piste['nombre_ecoutes'] ?></td>
+                    <td>
+                        <form method="post" action="index.php?module=piste&amp;action=supprimer">
+                            <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
+                            <input type="hidden" name="id_piste" value="<?= (int) $piste['id_piste'] ?>">
+                            <button type="submit">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+
+        <p><a href="index.php?module=piste&amp;action=liste">Retour à l'accueil</a></p>
+        <?php
+        $this->afficherPage('Mes pistes');
+    }
 }
