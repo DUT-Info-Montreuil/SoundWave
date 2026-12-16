@@ -733,6 +733,7 @@ body {
 }
 
 .section-forms{
+    justify-items: center;
     align-self: center;
     padding: 1.5rem;
     border: 1px solid var(--border-subtle);
@@ -744,7 +745,7 @@ body {
     display: grid;
 }
 
-.form-connexion>*, .form-inscription>*, .form-deconnexion>*, .form-connexion label, .form-inscription label{
+.form-connexion>*, .form-inscription>*, .form-deconnexion>*, .form-supprimmer-commentaire>*, .form-connexion label, .form-inscription label{
     margin-bottom: 1.5rem;
     width: 100%;
 }
@@ -807,9 +808,10 @@ body {
     display: grid;
     grid-auto-flow:row;
     grid-template-areas:
-    "div-info-commentaire"
-    "div-contenu-commentaire";
+    "div-info-commentaire div-action-commentaire"
+    "div-contenu-commentaire div-action-commentaire";
     row-gap: 5px;
+    grid-template-columns: 10fr auto;
 }
 
 .div-commentaire .div-info-commentaire{
@@ -819,6 +821,15 @@ body {
 .div-commentaire .div-contenu-commentaire{
     grid-area: div-contenu-commentaire;
 }
+
+.div-commentaire .div-action-commentaire{
+    grid-area: div-action-commentaire;
+    display: flex;
+    align-items: center;
+    column-gap: 5px;
+}
+
+
 
 .div-info-commentaire{
     display: inline-flex;
@@ -840,6 +851,10 @@ body {
 .div-contenu-commentaire{
     padding-left: 15px;
     width: 99%;
+}
+
+.section-forms > .btn-cancel{
+    display: flex;
 }
 
 @media (max-width: 960px) {

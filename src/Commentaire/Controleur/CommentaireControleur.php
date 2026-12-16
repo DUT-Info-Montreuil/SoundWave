@@ -46,5 +46,38 @@ class CommentaireControleur
         exit();
     }
 
+    public function afficherValidationSuppression(){
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+            die("Mauvaise méthode HTTP");
+        }
+        $commentaire = $this->repo->findById((int) $_GET['id_commentaire']);
+        if(isset($commentaire))
+            $this->vue->afficherValidationSuppression($commentaire->getId_commentaire(), $commentaire->getId_piste(), $commentaire->getContenu());
+        else
+            die("Commentaire non trouvé");
+    }
 
+    public function supprimerCommentaire()
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            die("Mauvaise méthode HTTP");
+        }
+
+        if (!Csrf::verifierValeur($_POST['csrf'] ?? null)) {
+            http_response_code(403);
+            die('Jeton CSRF invalide');
+        }
+
+        $commentaire = $this->repo->findById($_POST['id_commentaire']);
+        if(!isset($commentaire))
+            die("Commentaire introuvable");
+        $id_piste = $commentaire->getId_piste();
+
+        if(!Autorisations::estConnectéEnAdmin())
+            Autorisations::redirigerAccueilSi(!$this->repo->estAutheur($commentaire));
+
+        $this->repo->supprimerCommentaire($commentaire);
+        header('Location: index.php?module=piste&action=detail&id='.$id_piste);
+        exit();
+    }
 }
