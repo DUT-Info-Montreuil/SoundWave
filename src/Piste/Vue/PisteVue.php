@@ -214,7 +214,7 @@ class PisteVue extends Vue{
 
             <div class="detail-stats-actions">
                 <div class="detail-stats">
-                    <span>🎧 <strong><?= $piste->getNombre_ecoutes() ?></strong> écoutes</span>
+                    <span>🎧 <strong id="nombre-ecoutes"><?= $piste->getNombre_ecoutes() ?></strong> écoutes</span>
                     <span>•</span>
                     <span>♥ <strong><?= $nbLikes ?></strong> J'aime</span>
                 </div>

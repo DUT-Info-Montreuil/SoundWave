@@ -189,4 +189,48 @@ class PisteControleur{
         header('Location: index.php?module=piste&action=mesPistes');
         exit();
     }
+
+    // =============================================
+// DEBUT MODIFICATION EB - Compteur d'écoutes
+// =============================================
+
+    public function ecouter(): void{
+
+        header('Content-Type: application/json; charset=utf-8');
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            $reponse = ['succes' => false, 'message' => 'Méthode HTTP non autorisée'];
+
+        } elseif (!Csrf::verifierValeur($_POST['csrf'] ?? null)) {
+            http_response_code(403);
+            $reponse = ['succes' => false, 'message' => 'Jeton CSRF invalide'];
+
+        } else {
+            $idPiste = filter_var($_POST['id_piste'] ?? null, FILTER_VALIDATE_INT);
+
+            if (!$idPiste || $idPiste <= 0) {
+                http_response_code(400);
+                $reponse = ['succes' => false, 'message' => 'Piste invalide'];
+            } else {
+                $piste = $this->repo->findById($idPiste);
+
+                if ($piste === null) {
+                    http_response_code(404);
+                    $reponse = ['succes' => false, 'message' => 'Piste introuvable'];
+                } else {
+                    $this->repo->incrementerEcoutes($idPiste);
+                    $piste = $this->repo->findById($idPiste);
+
+                    if ($piste === null) {
+                        http_response_code(404);
+                        $reponse = ['succes' => false, 'message' => 'Piste introuvable'];
+                    } else {
+                        $reponse = ['succes' => true, 'nombre_ecoutes' => $piste->getNombre_ecoutes()];
+                    }
+                }
+            }
+        }
+        echo json_encode($reponse);
+    }
 }

@@ -20,6 +20,7 @@ class PisteRouteur{
             'publier' => $this->controleur->publier(),
             'mesPistes' => $this->controleur->afficherMesPistes(),
             'supprimer' => $this->controleur->supprimer(),
+            'ecouter' => $this->controleur->ecouter(),
             default => $this->controleur->afficherListe()
         };
     }
