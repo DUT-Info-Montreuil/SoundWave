@@ -51,4 +51,14 @@ class Autorisations extends BDD{
         }
         return false;
     }
+    public static function estAdministrateur(): bool {
+        if (!self::estConnecté()) {
+            return false;
+        }
+
+        $repo = new UtilisateurRepository();
+        $utilisateur = $repo->findById((int) $_SESSION['id_utilisateur']);
+
+        return $utilisateur !== null && $utilisateur->getRole() === 'administrateur';
+    }
 }

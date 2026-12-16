@@ -17,6 +17,9 @@
         <a href="index.php?module=piste&action=liste" class="logo">
             <span class="logo-badge">♫</span>
             <span>Sound<span>Wave</span></span>
+            <?php if (Autorisations::estAdministrateur()): ?>
+                <a href="index.php?module=utilisateur&amp;action=gestionAdministrateurs" class="btn-purple">Gérer les administrateurs</a>
+            <?php endif; ?>
         </a>
     </div>
 

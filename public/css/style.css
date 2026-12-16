@@ -1253,4 +1253,75 @@ body {
     .piste-row-likes .piste-actions {
         grid-column: 2 / -1;
     }
+
+    .table-lien {
+        color: var(--text-primary);
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .table-lien:hover {
+        color: var(--purple-light);
+        text-decoration: underline;
+    }
+
+    .form-inline {
+        margin: 0;
+    }
+
+    .btn-supprimer {
+        background-color: transparent;
+        color: #fca5a5;
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        border-radius: var(--radius-pill);
+        padding: 0.38rem 0.9rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-supprimer:hover {
+        background-color: #ef4444;
+        color: #ffffff;
+    }
+
+    .cell-principale {
+        color: var(--text-primary) !important;
+        font-weight: 700;
+    }
+
+    .badge-role {
+        display: inline-block;
+        background-color: var(--bg-pill);
+        color: var(--text-secondary);
+        border: 1px solid var(--border-subtle);
+        padding: 0.12rem 0.6rem;
+        border-radius: var(--radius-pill);
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .badge-role-admin {
+        background-color: var(--purple-soft);
+        color: var(--purple-light);
+    }
+
+    .texte-discret {
+        font-size: 0.85rem;
+        font-style: italic;
+        color: var(--text-secondary);
+    }
+
+    .btn-nommer {
+        background-color: var(--purple);
+        color: #ffffff;
+        border: 1px solid var(--purple);
+        border-radius: var(--radius-pill);
+        padding: 0.38rem 0.9rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
 }

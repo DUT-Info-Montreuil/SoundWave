@@ -114,6 +114,50 @@ class UtilisateurControleur {
         header('Location: index.php?module=piste&action=liste');
         exit();
     }
+    public function afficherGestionAdministrateurs(): void {
+        Autorisations::redirigerAccueilSi(!Autorisations::estAdministrateur());
+
+        $membres = $this->userRepo->tousLesMembres();
+        $idConnecte = (int) $_SESSION['id_utilisateur'];
+        $this->userView->afficherGestionAdministrateurs($membres, $idConnecte);
+    }
+    public function changerRole(): void {
+        Autorisations::redirigerAccueilSi(!Autorisations::estAdministrateur());
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            die("Mauvaise méthode HTTP");
+        }
+
+        if (!Csrf::verifierValeur($_POST['csrf'] ?? null)) {
+            http_response_code(403);
+            die('Jeton CSRF invalide');
+        }
+
+        $idConnecte = (int) $_SESSION['id_utilisateur'];
+        $idMembre = isset($_POST['id_membre']) ? (int) $_POST['id_membre'] : 0;
+        $nouveauRole = isset($_POST['role']) ? trim((string) $_POST['role']) : '';
+
+        if ($idMembre <= 0 || !in_array($nouveauRole, ['membre', 'administrateur'], true)) {
+            http_response_code(400);
+            die('Requête invalide');
+        }
+
+        if ($idMembre === $idConnecte) {
+            http_response_code(403);
+            die('Vous ne pouvez pas modifier votre propre rôle');
+        }
+
+        if ($this->userRepo->findById($idMembre) === null) {
+            http_response_code(404);
+            die('Membre introuvable');
+        }
+
+        $this->userRepo->changerRole($idMembre, $nouveauRole);
+
+        header('Location: index.php?module=utilisateur&action=gestionAdministrateurs');
+        exit();
+    }
 }
 
 ?>
