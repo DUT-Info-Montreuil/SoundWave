@@ -172,7 +172,7 @@ class PisteControleur{
             die('Piste invalide');
         }
 
-        if (!$this->repo->estAuteurDeLaPiste($idPiste, $idUtilisateur)) {
+        if (!$this->repo->estAuteurDeLaPiste($idPiste, $idUtilisateur) && !Autorisations::estConnectéEnAdmin()) {
             http_response_code(403);
             die('Action non autorisée sur cette piste');
         }
