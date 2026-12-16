@@ -150,7 +150,7 @@ class PisteControleur{
     }
 
     public function afficherMesPistes(): void{
-        if (!isset($_SESSION['id_utilisateur'])) {
+        if (!Autorisations::estConnecté()) {
             header('Location: index.php?module=utilisateur&action=formulaireConnexion');
             exit();
         }
@@ -167,7 +167,7 @@ class PisteControleur{
             die('Méthode HTTP non autorisée');
         }
 
-        if (!isset($_SESSION['id_utilisateur'])) {
+        if (!Autorisations::estConnecté()) {
             header('Location: index.php?module=utilisateur&action=formulaireConnexion');
             exit();
         }
