@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../Commun/BDD.php';
 require_once __DIR__ . '/Utilisateur.php';
+require_once __DIR__ . '/../../Piste/Modele/PisteRepository.php';
 
 class UtilisateurRepository extends BDD {
 
@@ -77,6 +78,78 @@ class UtilisateurRepository extends BDD {
         }
 
         return $membres;
+    }
+
+    public function supprimerUtilisateur(int $id_membre){
+        try {
+            self::$pdo->beginTransaction();
+            $pisteRepo = new PisteRepository();
+
+            $playlists = self::$pdo->prepare("SELECT id_playlist FROM playlist WHERE id_membre = :id");
+            $playlists->execute(['id' => $id_membre]);
+
+            foreach ($playlists->fetchAll(PDO::FETCH_ASSOC) as $playlist) {
+                $requetePrepare = self::$pdo->prepare("DELETE FROM contient WHERE id_playlist = :id");
+                $requetePrepare->execute(['id' => $playlist['id_playlist']]);
+            }
+
+            $commentaires = self::$pdo->prepare("SELECT id_playlist FROM playlist WHERE id_membre = :id");
+            $commentaires->execute(['id' => $id_membre]);
+
+            foreach ($commentaires->fetchAll(PDO::FETCH_ASSOC) as $commentaire) {
+                $requetePrepare = self::$pdo->prepare("DELETE FROM signalement_commentaire WHERE id_commentaire = :id");
+                $requetePrepare->execute(['id' => $commentaire['id_commentaire']]);
+            }
+
+            $groupes = self::$pdo->prepare("SELECT id_groupe FROM appartient_groupe WHERE id_membre = :id");
+            $groupes->execute(['id' => $id_membre]);
+
+            foreach ($groupes->fetchAll(PDO::FETCH_ASSOC) as $groupe) {
+                $requetePrepare = self::$pdo->prepare("SELECT COUNT(*) FROM groupe WHERE id_groupe = :id");
+                $requetePrepare->execute(['id' => $groupe['id_groupe']]);
+                if ($requetePrepare->fetchColumn() == 1) {
+                    $pistes = self::$pdo->prepare("
+                            SELECT id_piste 
+                            FROM piste
+                            JOIN auteur USING(id_piste)
+                            WHERE id_groupe = :id
+                        ");
+                    $pistes->execute(['id' => $groupe['id_groupe']]);
+
+                    foreach ($pistes->fetchAll(PDO::FETCH_ASSOC) as $piste) {
+                        $pisteRepo->supprimerPiste($piste['id_piste']);
+                    }
+
+                    $requetePrepare = self::$pdo->prepare("DELETE FROM appartient_groupe WHERE id_groupe = :id");
+                    $requetePrepare->execute(['id' => $groupe['id_groupe']]);
+
+                    $requetePrepare = self::$pdo->prepare("DELETE FROM groupe WHERE id_groupe = :id");
+                    $requetePrepare->execute(['id' => $groupe['id_groupe']]);
+                }
+            }
+
+            $tablesLiees = ['commentaire', 'appartient_groupe', 'playlist',
+                'like_piste', 'signalement_piste', 'signalement_commentaire'];
+
+            foreach ($tablesLiees as $table) {
+                $requetePrepare = self::$pdo->prepare(
+                    "DELETE FROM $table WHERE id_membre = :id"
+                );
+                $requetePrepare->execute(['id' => $id_membre]);
+            }
+
+            $requetePrepare = self::$pdo->prepare(
+                "DELETE FROM membre WHERE id_membre = :id"
+            );
+
+            $requetePrepare->execute(['id' => $id_membre]);
+            self::$pdo->commit();
+        } catch (PDOException $e) {
+            if (self::$pdo->inTransaction()) {
+                self::$pdo->rollBack();
+            }
+            throw $e;
+        }
     }
 }
 
