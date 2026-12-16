@@ -148,4 +148,53 @@ class PisteControleur{
         $tags = $this->repo->tousLesTagsAvecId();
         $this->vue->afficherAjoutPiste($genres, $tags, $groupesMembre, $erreurs);
     }
+
+    public function afficherMesPistes(): void{
+        if (!isset($_SESSION['id_utilisateur'])) {
+            header('Location: index.php?module=utilisateur&action=formulaireConnexion');
+            exit();
+        }
+
+        $idUtilisateur = (int) $_SESSION['id_utilisateur'];
+        $pistes = $this->repo->pistesDuMembre($idUtilisateur);
+        $this->vue->afficherMesPistes($pistes);
+    }
+
+    public function supprimer(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            die('Méthode HTTP non autorisée');
+        }
+
+        if (!isset($_SESSION['id_utilisateur'])) {
+            header('Location: index.php?module=utilisateur&action=formulaireConnexion');
+            exit();
+        }
+
+        $idUtilisateur = (int) $_SESSION['id_utilisateur'];
+        $idPiste = isset($_POST['id_piste']) ? (int) $_POST['id_piste'] : 0;
+
+        if ($idPiste <= 0) {
+            http_response_code(400);
+            die('Piste invalide');
+        }
+
+        if (!$this->repo->estAuteurDeLaPiste($idPiste, $idUtilisateur)) {
+            http_response_code(403);
+            die('Action non autorisée sur cette piste');
+        }
+
+        $fichierAudio = $this->repo->supprimerPiste($idPiste);
+
+        if ($fichierAudio !== null) {
+            $cheminFichier = __DIR__ . '/../../../data/pistes/' . $fichierAudio;
+            if (is_file($cheminFichier)) {
+                unlink($cheminFichier);
+            }
+        }
+
+        header('Location: index.php?module=piste&action=mesPistes');
+        exit();
+    }
 }
