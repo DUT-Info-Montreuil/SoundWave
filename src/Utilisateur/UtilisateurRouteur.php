@@ -19,6 +19,8 @@ class UtilisateurRouteur {
             'connecter' => $this->controleur->connecter(),
             'validationDeconnexion' => $this->controleur->validationDeconnexion(),
             'deconnecter' => $this->controleur->deconnecter(),
+            'gestionAdministrateurs' => $this->controleur->afficherGestionAdministrateurs(),
+            'changerRole' => $this->controleur->changerRole(),
             default => $this->controleur->formulaireConnexion()
         };
 	}
