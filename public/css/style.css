@@ -1088,3 +1088,73 @@ body {
     background-color: var(--bg-elevated);
     color: var(--text-primary);
 }
+.table-panel {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+    overflow-x: auto;
+}
+
+.table-pistes {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.table-pistes th {
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    white-space: nowrap;
+}
+
+.table-pistes td {
+    padding: 0.85rem 1rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.table-pistes tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-pistes tbody tr:hover {
+    background-color: var(--bg-elevated-hover);
+}
+
+.table-lien {
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.table-lien:hover {
+    color: var(--purple-light);
+    text-decoration: underline;
+}
+
+.form-inline {
+    margin: 0;
+}
+
+.btn-supprimer {
+    background-color: transparent;
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: var(--radius-pill);
+    padding: 0.38rem 0.9rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-supprimer:hover {
+    background-color: #ef4444;
+    color: #ffffff;
+}
