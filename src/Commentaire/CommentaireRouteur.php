@@ -1,8 +1,6 @@
 <?php
 
 require_once __DIR__ . '/Controleur/CommentaireControleur.php';
-require_once __DIR__ . '/Vue/CommentaireVue.php';
-require_once __DIR__ . '/Modele/CommentaireRepository.php';
 require_once __DIR__ . '/../Commun/Autorisations.php';
 
 class CommentaireRouteur

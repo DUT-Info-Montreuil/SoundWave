@@ -1,8 +1,6 @@
 <?php
 
 require_once __DIR__ . '/Controleur/PisteControleur.php';
-require_once __DIR__ . '/Vue/PisteVue.php';
-require_once __DIR__ . '/Modele/PisteRepository.php';
 
 class PisteRouteur{
 

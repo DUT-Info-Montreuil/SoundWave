@@ -1,8 +1,6 @@
 <?php
 
 require_once __DIR__ . '/Controleur/GroupeControleur.php';
-require_once __DIR__ . '/Vue/GroupeVue.php';
-require_once __DIR__ . '/Modele/GroupeRepository.php';
 
 class GroupeRouteur {
     private GroupeControleur $controleur;
