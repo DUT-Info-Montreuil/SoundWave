@@ -67,6 +67,17 @@ class UtilisateurRepository extends BDD {
             ':id' => $id,
         ]) && $requete->rowCount() === 1;
     }
+    public function tousLesMembres(): array {
+        $requete = self::$pdo->query("SELECT * FROM membre ORDER BY nom ASC");
+        $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+
+        $membres = [];
+        foreach ($lignes as $ligne) {
+            $membres[] = Utilisateur::origin($ligne);
+        }
+
+        return $membres;
+    }
 }
 
 ?>
