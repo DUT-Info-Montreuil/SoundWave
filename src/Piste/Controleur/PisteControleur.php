@@ -87,10 +87,7 @@ class PisteControleur{
     }
 
     public function publier(): void{
-        if (!isset($_SESSION['id_utilisateur'])) {
-            header('Location: index.php?module=utilisateur&action=formulaireConnexion');
-            exit();
-        }
+        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
 
         $idUtilisateur = (int) $_SESSION['id_utilisateur'];
         $groupesMembre = $this->repo->groupesDuMembre($idUtilisateur);
@@ -150,10 +147,7 @@ class PisteControleur{
     }
 
     public function afficherMesPistes(): void{
-        if (!Autorisations::estConnecté()) {
-            header('Location: index.php?module=utilisateur&action=formulaireConnexion');
-            exit();
-        }
+        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
 
         $idUtilisateur = (int) $_SESSION['id_utilisateur'];
         $pistes = $this->repo->pistesDuMembre($idUtilisateur);
@@ -167,10 +161,7 @@ class PisteControleur{
             die('Méthode HTTP non autorisée');
         }
 
-        if (!Autorisations::estConnecté()) {
-            header('Location: index.php?module=utilisateur&action=formulaireConnexion');
-            exit();
-        }
+        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
 
         $idUtilisateur = (int) $_SESSION['id_utilisateur'];
         $idPiste = isset($_POST['id_piste']) ? (int) $_POST['id_piste'] : 0;
