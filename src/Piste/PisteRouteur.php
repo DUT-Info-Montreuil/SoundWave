@@ -21,6 +21,8 @@ class PisteRouteur{
             'mesPistes' => $this->controleur->afficherMesPistes(),
             'supprimer' => $this->controleur->supprimer(),
             'ecouter' => $this->controleur->ecouter(),
+            'signaler' => $this->controleur->signaler(),
+
             default => $this->controleur->afficherListe()
         };
     }

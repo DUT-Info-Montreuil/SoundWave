@@ -749,7 +749,7 @@ body {
     width: 100%;
 }
 
-.form-connexion input, .form-inscription input, .form-commentaire input{
+.form-connexion input, .form-inscription input{
     width: 100%;
     padding: 0.5rem;
     color: var(--text-primary);
@@ -761,85 +761,6 @@ body {
 .form-connexion>.div-submit, .form-inscription>.div-submit{
     display: flex;
     justify-content: center;
-}
-
-.form-commentaire input{
-    width: 99%;
-    background-color: rgba(0,0,0,0.3);
-}
-
-.div-nv-contenu-commentaire{
-    display: inline-grid;
-    grid-auto-flow:column;
-    grid-template-areas:
-    "label-commentaire label-commentaire"
-    "input-commentaire submit-commentaire";
-    grid-template-columns: 9fr 1fr;
-    row-gap: 5px;
-    width: 100%;
-}
-
-.div-nv-contenu-commentaire .label-commentaire{
-    grid-area: label-commentaire;
-}
-.div-nv-contenu-commentaire .input-commentaire{
-    grid-area: input-commentaire;
-}
-.div-nv-contenu-commentaire .submit-commentaire{
-    grid-area: submit-commentaire;
-}
-
-.div-liste-commentaires{
-    display: grid;
-    grid-auto-flow:row;
-    gap: 5px;
-}
-
-.div-commentaire{
-    width: 100%;
-    padding-inline: 1rem;
-    padding-block: 0.3rem;
-    color: var(--text-primary);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-pill);
-    background-color: var(--bg-elevated);
-
-    display: grid;
-    grid-auto-flow:row;
-    grid-template-areas:
-    "div-info-commentaire"
-    "div-contenu-commentaire";
-    row-gap: 5px;
-}
-
-.div-commentaire .div-info-commentaire{
-    grid-area: div-info-commentaire;
-}
-
-.div-commentaire .div-contenu-commentaire{
-    grid-area: div-contenu-commentaire;
-}
-
-.div-info-commentaire{
-    display: inline-flex;
-    column-gap: 5px;
-    justify-items: center;
-}
-
-.profil-membre-commentaire{
-    color: var(--text-secondary);
-    text-decoration: none;
-}
-
-.date-commentaire{
-    font-size: 0.5rem;
-    align-self: center;
-    color:grey;
-}
-
-.div-contenu-commentaire{
-    padding-left: 15px;
-    width: 99%;
 }
 
 @media (max-width: 960px) {
@@ -1088,73 +1009,154 @@ body {
     background-color: var(--bg-elevated);
     color: var(--text-primary);
 }
-.table-panel {
-    background-color: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-panel);
-    overflow-x: auto;
+
+.piste-row-likes {
+    grid-template-columns:
+        56px
+        minmax(100px, 1fr)
+        minmax(130px, 2fr)
+        auto
+        auto;
 }
 
-.table-pistes {
+.liste-like {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-like {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.8rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.btn-like:hover {
+    color: var(--purple-bright);
+    transform: scale(1.15);
+}
+
+.btn-like.like-actif {
+    color: var(--purple-bright);
+}
+
+.btn-signaler {
+    background-color: transparent;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 0.42rem 0.9rem;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-signaler:hover {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #ffffff;
+}
+
+.formulaire-signalement {
     width: 100%;
-    border-collapse: collapse;
+    max-width: 720px;
+    overflow-wrap: anywhere;
+}
+
+.formulaire-signalement form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.signalement-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.signalement-champ label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.signalement-champ textarea {
+    min-height: 120px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.signalement-champ small {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.btn-signaler-confirmation {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 0.6rem 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-signaler-confirmation:hover {
+    background-color: #ef4444;
+}
+
+.formulaire-signalement .form-erreurs {
+    list-style: none;
+    background-color: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fecaca;
+    border-radius: var(--radius-card);
+    padding: 0.85rem 1rem;
+    font-size: 0.88rem;
+}
+
+.message-signalement {
+    background-color: var(--purple-soft);
+    color: var(--purple-light);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 1rem;
     font-size: 0.9rem;
 }
 
-.table-pistes th {
-    text-align: left;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-secondary);
-    padding: 0.85rem 1rem;
-    border-bottom: 1px solid var(--border-subtle);
-    white-space: nowrap;
-}
+@media (max-width: 760px) {
 
-.table-pistes td {
-    padding: 0.85rem 1rem;
-    color: var(--text-secondary);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-}
+    .piste-row-likes {
+        grid-template-columns:
+            56px
+            minmax(0, 1fr)
+            auto;
+    }
 
-.table-pistes tbody tr:last-child td {
-    border-bottom: none;
-}
+    .piste-row-likes .piste-sous-titre {
+        grid-column: 2;
+        grid-row: 2;
+    }
 
-.table-pistes tbody tr:hover {
-    background-color: var(--bg-elevated-hover);
-}
+    .piste-row-likes .liste-like {
+        grid-column: 3;
+        grid-row: 1;
+    }
 
-.table-lien {
-    color: var(--text-primary);
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.table-lien:hover {
-    color: var(--purple-light);
-    text-decoration: underline;
-}
-
-.form-inline {
-    margin: 0;
-}
-
-.btn-supprimer {
-    background-color: transparent;
-    color: #fca5a5;
-    border: 1px solid rgba(239, 68, 68, 0.4);
-    border-radius: var(--radius-pill);
-    padding: 0.38rem 0.9rem;
-    font-size: 0.82rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.btn-supprimer:hover {
-    background-color: #ef4444;
-    color: #ffffff;
+    .piste-row-likes .piste-actions {
+        grid-column: 2 / -1;
+    }
 }
