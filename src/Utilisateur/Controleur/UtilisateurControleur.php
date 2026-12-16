@@ -158,6 +158,26 @@ class UtilisateurControleur {
         header('Location: index.php?module=utilisateur&action=gestionAdministrateurs');
         exit();
     }
+
+    public function supprimer(): void{
+        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            die('Méthode HTTP non autorisée');
+        } elseif (!Csrf::verifierValeur($_POST['csrf'] ?? null)) {
+            die('Jeton CSRF invalide');
+        } else {
+            $idUtilisateur = $_POST['id_membre'] ?? -1;
+            if ($idUtilisateur <= 0) {
+                die('Utilisateur invalide');
+            } elseif (!Autorisations::estConnectéEnAdmin()) {
+                die('Action non autorisée sur cet utilisateur');
+            } else {
+                $this->userRepo->supprimerUtilisateur($idUtilisateur);
+                header('Location: index.php?module=utilisateur&action=gestionAdministrateurs');
+                exit();
+            }
+        }
+    }
 }
 
 ?>

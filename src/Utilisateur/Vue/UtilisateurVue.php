@@ -89,6 +89,7 @@ class UtilisateurVue extends Vue{
                     <th>Email</th>
                     <th>Rôle actuel</th>
                     <th>Action</th>
+                    <th>Action</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -117,6 +118,17 @@ class UtilisateurVue extends Vue{
                                     <input type="hidden" name="id_membre" value="<?= (int) $membre->getId_membre() ?>">
                                     <input type="hidden" name="role" value="membre">
                                     <button type="submit" class="btn-supprimer">Retirer les droits admin</button>
+                                </form>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <?php if ($membre->getId_membre() === $idConnecte): ?>
+                                <span class="texte-discret">Votre compte</span>
+                            <?php else: ?>
+                                <form class="form-inline" method="post" action="index.php?module=utilisateur&amp;action=supprimer">
+                                    <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
+                                    <input type="hidden" name="id_membre" value="<?= (int) $membre->getId_membre() ?>">
+                                    <button type="submit" class="btn-supprimer">Supprimer</button>
                                 </form>
                             <?php endif; ?>
                         </td>
