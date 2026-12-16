@@ -65,7 +65,7 @@ class UtilisateurVue extends Vue{
                     <button type="submit" class="btn-deconnexion">Se Déconnecter</button>
                 </div>
             </form>
-            <a href="index.php?module=piste&action=liste" class="btn-ghost">Rester connecté</a>
+            <a href="index.php?module=piste&action=liste" class="btn-ghost btn-cancel">Rester connecté</a>
         </section>
         <?php
         $this->afficherPage('Deconnexion');

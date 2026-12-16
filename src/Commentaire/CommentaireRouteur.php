@@ -19,6 +19,8 @@ class CommentaireRouteur
 
         match ($action) {
             'publier' => $this->controleur->publier(),
+            'validationSuppression' => $this->controleur->afficherValidationSuppression(),
+            'supprimerCommentaire' => $this->controleur->supprimerCommentaire(),
             default => Autorisations::redirigerAccueilSi(true)
         };
     }

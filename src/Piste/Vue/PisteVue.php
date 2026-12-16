@@ -243,6 +243,17 @@ class PisteVue extends Vue{
                         </span>
                         <?php endforeach; ?>
                     </div>
+                    <?php if (Autorisations::estConnectéEnAdmin()): ?>
+                        <div class="detail-actions-group">
+                            <form method="post" action="index.php?module=piste&action=supprimer">
+                                <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
+                                <input type="hidden" name="id_piste" value="<?= $idPiste ?>">
+                                <button type="submit" class="btn-deconnexion">
+                                    Supprimer
+                                </button>
+                            </form>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </div>
         </section>
