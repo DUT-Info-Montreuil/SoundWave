@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../Commun/BDD.php';
+require_once __DIR__ . '/../../Commun/Autorisations.php';
 require_once __DIR__ . '/Commentaire.php';
 
 require_once __DIR__ . '/../../Piste/Modele/PisteRepository.php';
@@ -70,5 +71,28 @@ class CommentaireRepository extends BDD{
         ]);
 
         return (int) self::$pdo->lastInsertId();
+    }
+
+    public function estAutheur(Commentaire $commentaire):bool{
+        return ($commentaire->getId_membre() === $_SESSION['id_utilisateur'] && Autorisations::estConnecté());
+    }
+
+    public function supprimerCommentaire(Commentaire $commentaire):void
+    {
+        //supprime les signalements du commentaire
+        $requete = self::$pdo->prepare(
+            "DELETE FROM signalement_commentaire WHERE id_commentaire = :id_commentaire"
+        );
+        $requete->execute([
+            'id_commentaire' => $commentaire->getId_commentaire()
+        ]);
+
+        //Supprime le commentaire dans la table
+        $requete = self::$pdo->prepare(
+            "DELETE FROM commentaire WHERE id_commentaire=:id_commentaire"
+        );
+        $requete->execute([
+            'id_commentaire' => $commentaire->getId_commentaire()
+        ]);
     }
 }
