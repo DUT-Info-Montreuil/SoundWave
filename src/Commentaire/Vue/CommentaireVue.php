@@ -24,7 +24,7 @@ class CommentaireVue extends Vue
                         </div>
                         <?php if(Autorisations::estConnecté()):?>
                         <div class="div-action-commentaire">
-                            <?php if($commentaire['id_membre'] === $_SESSION['id_utilisateur']):?>
+                            <?php if(Autorisations::estConnectéEnAdmin() || $commentaire['id_membre'] === $_SESSION['id_utilisateur']):?>
                             <a class="button-supprimer-commentaire btn-supprimer" href="index.php?module=commentaire&action=validationSuppression&id_commentaire=<?=$commentaire['id_commentaire']?>">Supprimer</a>
                             <?php endif; ?>
                             <a class="button-signaler-commentaire btn-purple" href="index.php?module=commentaire&action=validationSuppression&id_commentaire=<?=$commentaire['id_commentaire']?>">Signaler</a>
