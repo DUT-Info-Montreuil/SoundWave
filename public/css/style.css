@@ -1486,3 +1486,53 @@ body {
     cursor: pointer;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
+
+.library-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.choice-chip {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.choice-chip input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.choice-chip span {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #d1c4e9;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.choice-chip:hover span {
+    background-color: rgba(149, 117, 205, 0.18);
+    border-color: #9575cd;
+    color: #ffffff;
+}
+
+.choice-chip input[type="checkbox"]:checked + span {
+    background-color: #7e57c2;
+    border-color: #b39ddb;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(126, 87, 194, 0.45);
+}
+
+.choice-chip input[type="checkbox"]:focus-visible + span {
+    outline: 2px solid #b39ddb;
+    outline-offset: 2px;
+}
