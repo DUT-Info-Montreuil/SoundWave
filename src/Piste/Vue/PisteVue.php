@@ -41,15 +41,38 @@ class PisteVue extends Vue{
                     </p>
                 <?php else: ?>
 
+                    <?php
+                    $groupesSolo = array_filter(
+                            $groupes,
+                            static fn(array $g): bool => (int) ($g['nb_membres'] ?? 0) <= 1
+                    );
+                    $groupesEquipe = array_filter(
+                            $groupes,
+                            static fn(array $g): bool => (int) ($g['nb_membres'] ?? 0) > 1
+                    );
+                    ?>
                     <select class="filter-select" name="id_groupe" id="id_groupe" required>
-
                         <option value="">-- Choisir un groupe --</option>
 
-                        <?php foreach ($groupes as $groupe): ?>
-                            <option value="<?= (int) $groupe['id_groupe'] ?>">
-                                <?= e((string) $groupe['nom']) ?>
-                            </option>
-                        <?php endforeach; ?>
+                        <?php if (!empty($groupesSolo)): ?>
+                            <optgroup label="Groupes solo (1 membre)">
+                                <?php foreach ($groupesSolo as $groupe): ?>
+                                    <option value="<?= (int) $groupe['id_groupe'] ?>">
+                                        <?= e((string) $groupe['nom']) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </optgroup>
+                        <?php endif; ?>
+
+                        <?php if (!empty($groupesEquipe)): ?>
+                            <optgroup label="Groupes (2+ membres)">
+                                <?php foreach ($groupesEquipe as $groupe): ?>
+                                    <option value="<?= (int) $groupe['id_groupe'] ?>">
+                                        <?= e((string) $groupe['nom']) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </optgroup>
+                        <?php endif; ?>
                     </select>
                 <?php endif; ?>
             </div>

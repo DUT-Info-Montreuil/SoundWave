@@ -239,10 +239,15 @@ class PisteRepository extends BDD{
 
     public function groupesDuMembre(int $idMembre): array{
         $requete = self::$pdo->prepare(
-            "SELECT g.id_groupe, g.nom
+            "SELECT
+                g.id_groupe,
+                g.nom,
+                COUNT(ag_tous.id_membre) AS nb_membres
             FROM groupe g
-            JOIN appartient_groupe ag USING (id_groupe)
+            JOIN appartient_groupe ag ON ag.id_groupe = g.id_groupe
+            JOIN appartient_groupe ag_tous ON ag_tous.id_groupe = g.id_groupe
             WHERE ag.id_membre = :id_membre
+            GROUP BY g.id_groupe, g.nom
             ORDER BY g.nom ASC"
         );
         $requete->execute(['id_membre' => $idMembre]);
