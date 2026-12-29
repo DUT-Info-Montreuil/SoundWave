@@ -33,9 +33,34 @@ class GroupeControleur {
                 $erreurs[] = 'Le nom du groupe doit faire entre 3 et 50 caractères.';
             }
 
+            $nomVignette = null;
+
+            if (isset($_FILES['vignette']) && $_FILES['vignette']['error'] === 0) {
+                $nomVignette = basename($_FILES['vignette']['name']);
+                $nomMinuscule = strtolower($nomVignette);
+
+                if (
+                    !str_ends_with($nomMinuscule, '.jpg')
+                    && !str_ends_with($nomMinuscule, '.jpeg')
+                    && !str_ends_with($nomMinuscule, '.png')
+                    && !str_ends_with($nomMinuscule, '.webp')
+                ) {
+                    $erreurs[] = 'Seuls les fichiers JPG, PNG et WEBP sont autorisés.';
+                    $nomVignette = null;
+                } else {
+                    $dossierVignettes = __DIR__ . '/../../../data/vignettes/groupes/';
+                    $destination = $dossierVignettes . $nomVignette;
+
+                    if (!move_uploaded_file($_FILES['vignette']['tmp_name'], $destination)) {
+                        $erreurs[] = 'Impossible d\'enregistrer la vignette.';
+                        $nomVignette = null;
+                    }
+                }
+            }
+
             if (empty($erreurs)) {
                 $idMembre = (int) $_SESSION['id_utilisateur'];
-                $this->repo->creerGroupe($nom, $idMembre);
+                $this->repo->creerGroupe($nom, $idMembre, $nomVignette);
                 header('Location: index.php?module=piste&action=liste');
                 exit();
             }

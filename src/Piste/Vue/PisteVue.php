@@ -113,7 +113,7 @@ class PisteVue extends Vue{
 
             <div class="form-group">
                 <label for="fichier_audio">Fichier audio (MP3 uniquement) *</label>
-                <input class="filter-input" type="file" name="fichier_audio" id="fichier_audio" accept=".mp3" required>
+                <input class="input-fichier" type="file" name="fichier_audio" id="fichier_audio" accept=".mp3" required>
             </div>
 
             <button type="submit" class="btn-filter-submit">Publier</button>

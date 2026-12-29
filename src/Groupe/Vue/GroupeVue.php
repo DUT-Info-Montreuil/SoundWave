@@ -24,12 +24,17 @@ class GroupeVue extends Vue{
         </ul>
     <?php endif; ?>
 
-        <form class="form-panel" method="post" action="index.php?module=groupe&amp;action=creer">
+        <form class="form-panel" method="post" action="index.php?module=groupe&amp;action=creer" enctype="multipart/form-data">
             <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
 
             <div class="form-group">
                 <label for="nom">Nom du groupe *</label>
                 <input class="filter-input" type="text" name="nom" id="nom" required>
+            </div>
+
+            <div class="form-group">
+                <label for="vignette">Vignette du groupe (optionnel, JPG, PNG, WEBP)</label>
+                <input class="input-fichier" type="file" name="vignette" id="vignette" accept=".jpg,.jpeg,.png,.webp">
             </div>
 
             <button type="submit" class="btn-filter-submit">Créer le groupe</button>

@@ -12,7 +12,7 @@ class GroupeRepository extends BDD
     public function findById(int $idGroupe): ?array
     {
         $req = self::$pdo->prepare("
-            SELECT g.id_groupe, g.nom, ag.id_membre, ag.role
+            SELECT g.id_groupe, g.nom, g.fichier_vignette, ag.id_membre, ag.role
             FROM groupe g
             JOIN appartient_groupe ag ON g.id_groupe = ag.id_groupe
             WHERE g.id_groupe = ?
@@ -23,11 +23,15 @@ class GroupeRepository extends BDD
         return $groupe === false ? null : $groupe;
     }
 
-    public function creerGroupe(string $nom, int $idMembre): int
+    public function creerGroupe(string $nom, int $idMembre, ?string $fichierVignette = null): int
     {
-
-        $req = self::$pdo->prepare("INSERT INTO groupe (nom) VALUES (:nom)");
-        $req->execute(['nom' => $nom]);
+        $req = self::$pdo->prepare(
+            "INSERT INTO groupe (nom, fichier_vignette) VALUES (:nom, :fichier_vignette)"
+        );
+        $req->execute([
+            'nom' => $nom,
+            'fichier_vignette' => $fichierVignette
+        ]);
 
         $idGroupe = (int) self::$pdo->lastInsertId();
 
