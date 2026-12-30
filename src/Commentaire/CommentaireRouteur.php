@@ -1,7 +1,7 @@
 <?php
 
 require_once __DIR__ . '/Controleur/CommentaireControleur.php';
-require_once __DIR__ . '/../Commun/Autorisations.php';
+require_once __DIR__ . '/../Commun/Utilitaires.php';
 
 class CommentaireRouteur
 {
@@ -22,7 +22,7 @@ class CommentaireRouteur
             'validationSuppression' => $this->controleur->afficherValidationSuppression(),
             'supprimerCommentaire' => $this->controleur->supprimerCommentaire(),
             'signaler' => $this->controleur->signaler(),
-            default => Autorisations::redirigerAccueilSi(true)
+            default => Utilitaires::redirigerAccueilSi(true)
         };
     }
 }

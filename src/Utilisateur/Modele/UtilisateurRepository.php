@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/../../Commun/BDD.php';
+require_once __DIR__ . '/../../Commun/Utilitaires.php';
+require_once __DIR__ . '/../../Commun/Toast.php';
 require_once __DIR__ . '/Utilisateur.php';
 require_once __DIR__ . '/../../Piste/Modele/PisteRepository.php';
 
@@ -29,19 +31,19 @@ class UtilisateurRepository extends BDD {
 
     public function inscrire(Utilisateur $utilisateur):int {
         if ($this->findByEmail($utilisateur->getEmail()) !== null) {
-            die("L'utilisateur existe déjà.");
+            Toast::errorToastStopRedirection("error", "L'utilisateur existe déjà.", "index.php?module=utilisateur&action=formulaireInscription");
         }
 
         if (strlen($utilisateur->getMot_de_passe()) < 8 || strlen($utilisateur->getMot_de_passe()) > 20) {
             if (strlen($utilisateur->getMot_de_passe()) < 8) {
-                die("Le mot de passe doit contenir au minimum 8 caractères.");
+                Toast::errorToastStopRedirection("error", "Le mot de passe doit contenir au minimum 8 caractères.", "index.php?module=utilisateur&action=formulaireInscription");
             }else{
-                die("Le mot de passe doit contenir au maximum 20 caractères.");
+                Toast::errorToastStopRedirection("error", "Le mot de passe doit contenir au maximum 20 caractères.", "index.php?module=utilisateur&action=formulaireInscription");
             }
         }
 
         if($utilisateur->getRole() !== 'membre' && $utilisateur->getRole() !=='administrateur'){
-            die("Le role de l'utilisateur est incorrect.");
+            Toast::errorToastStopRedirection("error", "Le role de l'utilisateur est incorrect.", "index.php?module=utilisateur&action=formulaireInscription");
         }
 
         $requete = self::$pdo->prepare(
@@ -59,7 +61,7 @@ class UtilisateurRepository extends BDD {
 
     public function changerRole(int $id, string $role): bool {
         if($role !== 'membre' && $role !=='administrateur'){
-            die("Le role de l'utilisateur est incorrect.");
+            Toast::errorToastStopRedirection("error", "Le role de l'utilisateur est incorrect.");
         }
 
         $requete = self::$pdo->prepare("UPDATE membre SET role = :role WHERE id_membre = :id");

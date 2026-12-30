@@ -4,6 +4,7 @@ require_once __DIR__ . '/../Modele/PisteRepository.php';
 require_once __DIR__ . '/../../Commun/Csrf.php';
 require_once __DIR__ . '/../Vue/PisteVue.php';
 require_once __DIR__ . '/../../Commun/Autorisations.php';
+require_once __DIR__ . '/../../Commun/Utilitaires.php';
 require_once __DIR__ . '/../../Commentaire/Controleur/CommentaireControleur.php';
 
 class PisteControleur{
@@ -67,7 +68,7 @@ class PisteControleur{
         }
     }
     public function liker(): void{
-        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
+        Utilitaires::redirigerAccueilSi(!Autorisations::estConnecté());
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             $this->vue->afficherErreur(405, 'Méthode HTTP non autorisée');
         } elseif (!Csrf::verifierValeur($_POST['csrf'] ?? null)) {
@@ -95,7 +96,7 @@ class PisteControleur{
     }
 
     public function publier(): void{
-        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
+        Utilitaires::redirigerAccueilSi(!Autorisations::estConnecté());
         $idUtilisateur = (int) $_SESSION['id_utilisateur'];
         $groupesMembre = $this->repo->groupesDuMembre($idUtilisateur);
         $idsGroupesAutorises = array_map('intval', array_column($groupesMembre, 'id_groupe'));
@@ -156,14 +157,14 @@ class PisteControleur{
     }
 
     public function afficherMesPistes(): void{
-        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
+        Utilitaires::redirigerAccueilSi(!Autorisations::estConnecté());
         $idUtilisateur = (int) $_SESSION['id_utilisateur'];
         $pistes = $this->repo->pistesDuMembre($idUtilisateur);
         $this->vue->afficherMesPistes($pistes);
     }
 
     public function supprimer(): void{
-        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
+        Utilitaires::redirigerAccueilSi(!Autorisations::estConnecté());
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             $this->vue->afficherErreur(405, 'Méthode HTTP non autorisée');
         } elseif (!Csrf::verifierValeur($_POST['csrf'] ?? null)) {
@@ -216,7 +217,7 @@ class PisteControleur{
     }
 
     public function signaler(): void{
-        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
+        Utilitaires::redirigerAccueilSi(!Autorisations::estConnecté());
         $idPiste = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT);
         if (!$idPiste || $idPiste <= 0) {
             $this->vue->afficherErreur(404, 'Piste introuvable');

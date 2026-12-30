@@ -4,6 +4,7 @@ require_once __DIR__ . '/../Modele/CommentaireRepository.php';
 require_once __DIR__ . '/../../Commun/Csrf.php';
 require_once __DIR__ . '/../Vue/CommentaireVue.php';
 require_once __DIR__ . "/../../Commun/Autorisations.php";
+require_once __DIR__ . '/../../Commun/Utilitaires.php';
 
 class CommentaireControleur
 {
@@ -22,7 +23,7 @@ class CommentaireControleur
     }
 
     public function publier(){
-        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
+        Utilitaires::redirigerAccueilSi(!Autorisations::estConnecté());
 
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             die("Mauvaise méthode HTTP");
@@ -74,7 +75,7 @@ class CommentaireControleur
         $id_piste = $commentaire->getId_piste();
 
         if(!Autorisations::estConnectéEnAdmin())
-            Autorisations::redirigerAccueilSi(!$this->repo->estAutheur($commentaire));
+            Utilitaires::redirigerAccueilSi(!$this->repo->estAutheur($commentaire));
 
         $this->repo->supprimerCommentaire($commentaire);
         header('Location: index.php?module=piste&action=detail&id='.$id_piste);
@@ -83,7 +84,7 @@ class CommentaireControleur
 
     public function signaler(): void{
 
-        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
+        Utilitaires::redirigerAccueilSi(!Autorisations::estConnecté());
 
         $idCommentaire = filter_var($_GET['id_commentaire'] ?? null, FILTER_VALIDATE_INT);
 

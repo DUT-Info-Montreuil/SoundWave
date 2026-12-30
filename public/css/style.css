@@ -1583,3 +1583,87 @@ body {
 .form-panel .btn-filter-submit {
     margin-top: 1rem;
 }
+
+@-webkit-keyframes fadein {
+    from {bottom: 0; opacity: 0;}
+    to {bottom: 30px; opacity: 1;}
+}
+
+@keyframes fadein {
+    from {bottom: 0; opacity: 0;}
+    to {bottom: 30px; opacity: 1;}
+}
+
+@-webkit-keyframes fadeout {
+    from {bottom: 30px; opacity: 1;}
+    to {bottom: 0; opacity: 0;}
+}
+
+@keyframes fadeout {
+    from {bottom: 30px; opacity: 1;}
+    to {bottom: 0; opacity: 0;}
+}
+
+.toast{
+    --toast-border-radius:2px;
+
+    justify-self: center;
+    align-self: center;
+    display: grid;
+    grid-template-areas:
+	"type content";
+    grid-template-columns: 12px auto;
+    height: 3%;
+    background-color: grey;
+    /*border: 1px solid purple;*/
+    border-radius: var(--toast-border-radius);
+    z-index: 20;
+    bottom: 30px;
+    position: fixed;
+    visibility: visible;
+
+    min-width: 10%;
+
+    &[toast-type='success']{
+        -webkit-animation: fadein 0.5s, fadeout 0.5s 2.6s;
+        animation: fadein 0.5s, fadeout 0.5s 2.6s;
+    }
+
+    &:not([toast-type='success']){
+        -webkit-animation: fadein 0.5s, fadeout 0.5s 4.6s;
+        animation: fadein 0.5s, fadeout 0.5s 4.6s;
+    }
+
+    .toast-type{
+        grid-area: type;
+        width: 2px;
+        min-height: 100%;
+        margin-right: 10px;
+        border-radius: var(--toast-border-radius) 0 0 var(--toast-border-radius);
+    }
+
+    .toast-error{
+        background-color: red;
+    }
+
+    .toast-success{
+        background-color: limegreen;
+    }
+
+    .toast-warning{
+        background-color: orange;
+    }
+
+    .toast-info{
+        background-color: skyblue;
+    }
+
+    .toast-content{
+        grid-area: content;
+        margin-right: 10px;
+    }
+
+    .toast-content p{
+        margin: 0;
+    }
+}

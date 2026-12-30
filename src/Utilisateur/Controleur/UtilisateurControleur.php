@@ -1,8 +1,10 @@
 <?php
 
 require_once __DIR__ . "/../../Commun/Autorisations.php";
+require_once __DIR__ . "/../../Commun/Utilitaires.php";
 require_once __DIR__ . "/../Modele/UtilisateurRepository.php";
 require_once __DIR__ . "/../Vue/UtilisateurVue.php";
+require_once __DIR__ . "/../Modele/Utilisateur.php";
 
 class UtilisateurControleur {
 
@@ -15,20 +17,20 @@ class UtilisateurControleur {
 	}
 
 	public function formulaireInscription(): void {
-        Autorisations::redirigerAccueilSi(Autorisations::estConnecté());
+        Utilitaires::redirigerAccueilSi(Autorisations::estConnecté());
         $this->userView->formulaireInscription();
 	}
 
 	public function inscrire(): void {
-        Autorisations::redirigerAccueilSi(Autorisations::estConnecté());
+        Utilitaires::redirigerAccueilSi(Autorisations::estConnecté());
 
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            die("Mauvaise méthode HTTP");
+            Toast::errorToastStopRedirection("error", "Mauvaise méthode HTTP", "index.php?module=utilisateur&action=formulaireInscription");
         }
 
         if (!Csrf::verifierValeur($_POST['csrf'] ?? null)) {
             http_response_code(403);
-            die('Jeton CSRF invalide');
+            Toast::errorToastStopRedirection("error", "Jeton CSRF invalide", "index.php?module=utilisateur&action=formulaireInscription");
         }
 
         $nom = $_POST['nom'] ?? null;
@@ -37,36 +39,38 @@ class UtilisateurControleur {
         if (!is_string($nom) || $nom === ''
             || !is_string($email) || $email === ''
             || !is_string($mot_de_passe) || $mot_de_passe === '') {
-            die("Paramètre manquant");
+            Toast::errorToastStopRedirection("error", "Paramètres manquants", "index.php?module=utilisateur&action=formulaireInscription");
+
         }
 
         $utilisateurNouv = new Utilisateur(0, $nom, $email, $mot_de_passe, 'membre');
         $this->userRepo->inscrire($utilisateurNouv);
+        Toast::setToast("success", "Utilisateur Inscrit");
         header('Location: index.php?module=utilisateur&action=formulaireConnexion');
         exit();
 	}
 
 	public function formulaireConnexion(): void {
-        Autorisations::redirigerAccueilSi(Autorisations::estConnecté());
+        Utilitaires::redirigerAccueilSi(Autorisations::estConnecté());
         $this->userView->formulaireConnexion();
 	}
 
 	public function connecter() {
-        Autorisations::redirigerAccueilSi(Autorisations::estConnecté());
+        Utilitaires::redirigerAccueilSi(Autorisations::estConnecté());
 
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            die("Mauvaise méthode HTTP");
+            Toast::errorToastStopRedirection("error", "Mauvaise méthode HTTP", "index.php?module=utilisateur&action=formulaireConnexion");
         }
 
         if (!Csrf::verifierValeur($_POST['csrf'] ?? null)) {
             http_response_code(403);
-            die('Jeton CSRF invalide');
+            Toast::errorToastStopRedirection("error", "Jeton CSRF invalide", "index.php?module=utilisateur&action=formulaireConnexion");
         }
 
         $email = $_POST['email'] ?? null;
         $mot_de_passe = $_POST['mot_de_passe'] ?? null;
         if (!is_string($email) || $email === '' || !is_string($mot_de_passe) || $mot_de_passe === '') {
-            die("Paramètre manquant");
+            Toast::errorToastStopRedirection("error", "Paramètres manquants", "index.php?module=utilisateur&action=formulaireConnexion");
         }
 
 		$user = $this->userRepo->findByEmail($email);
@@ -77,25 +81,25 @@ class UtilisateurControleur {
             header('Location: index.php?module=piste&action=liste');
             exit();
 		} else {
-			die("Erreur lors de la connexion, email ou mot de passe incorrect");
+            Toast::errorToastStopRedirection("error", "Erreur lors de la connexion, email ou mot de passe incorrect", "index.php?module=utilisateur&action=formulaireConnexion");
 		}
 	}
 
     public function validationDeconnexion(): void {
-        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
+        Utilitaires::redirigerAccueilSi(!Autorisations::estConnecté());
         $this->userView->validationDeconnexion();
     }
 
     public function deconnecter() {
-        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
+        Utilitaires::redirigerAccueilSi(!Autorisations::estConnecté());
 
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            die("Mauvaise méthode HTTP");
+            Toast::errorToastStopRedirection("error", "Mauvaise méthode HTTP");
         }
 
         if (!Csrf::verifierValeur($_POST['csrf'] ?? null)) {
             http_response_code(403);
-            die('Jeton CSRF invalide');
+            Toast::errorToastStopRedirection("error", "Jeton CSRF invalide");
         }
 
         $_SESSION = array();
@@ -115,23 +119,23 @@ class UtilisateurControleur {
         exit();
     }
     public function afficherGestionAdministrateurs(): void {
-        Autorisations::redirigerAccueilSi(!Autorisations::estAdministrateur());
+        Utilitaires::redirigerAccueilSi(!Autorisations::estAdministrateur());
 
         $membres = $this->userRepo->tousLesMembres();
         $idConnecte = (int) $_SESSION['id_utilisateur'];
         $this->userView->afficherGestionAdministrateurs($membres, $idConnecte);
     }
     public function changerRole(): void {
-        Autorisations::redirigerAccueilSi(!Autorisations::estAdministrateur());
+        Utilitaires::redirigerAccueilSi(!Autorisations::estAdministrateur());
 
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             http_response_code(405);
-            die("Mauvaise méthode HTTP");
+            Toast::errorToastStopRedirection("error", "Mauvaise méthode HTTP");
         }
 
         if (!Csrf::verifierValeur($_POST['csrf'] ?? null)) {
             http_response_code(403);
-            die('Jeton CSRF invalide');
+            Toast::errorToastStopRedirection("error", "Jeton CSRF invalide");
         }
 
         $idConnecte = (int) $_SESSION['id_utilisateur'];
@@ -140,39 +144,41 @@ class UtilisateurControleur {
 
         if ($idMembre <= 0 || !in_array($nouveauRole, ['membre', 'administrateur'], true)) {
             http_response_code(400);
-            die('Requête invalide');
+            Toast::errorToastStopRedirection("error", "Requête invalide");
         }
 
         if ($idMembre === $idConnecte) {
             http_response_code(403);
-            die('Vous ne pouvez pas modifier votre propre rôle');
+            Toast::errorToastStopRedirection("error", "Vous ne pouvez pas modifier votre propre rôle");
         }
 
         if ($this->userRepo->findById($idMembre) === null) {
             http_response_code(404);
-            die('Membre introuvable');
+            Toast::errorToastStopRedirection("error", "Membre introuvable");
         }
 
         $this->userRepo->changerRole($idMembre, $nouveauRole);
 
+        Toast::setToast("success", "Rôle changé");
         header('Location: index.php?module=utilisateur&action=gestionAdministrateurs');
         exit();
     }
 
     public function supprimer(): void{
-        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
+        Utilitaires::redirigerAccueilSi(!Autorisations::estConnecté());
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            die('Méthode HTTP non autorisée');
+            Toast::errorToastStopRedirection("error", "Mauvaise méthode HTTP");
         } elseif (!Csrf::verifierValeur($_POST['csrf'] ?? null)) {
-            die('Jeton CSRF invalide');
+            Toast::errorToastStopRedirection("error", "Jeton CSRF invalide");
         } else {
             $idUtilisateur = $_POST['id_membre'] ?? -1;
             if ($idUtilisateur <= 0) {
-                die('Utilisateur invalide');
+                Toast::errorToastStopRedirection("error", "Utilisateur invalide");
             } elseif (!Autorisations::estConnectéEnAdmin()) {
-                die('Action non autorisée sur cet utilisateur');
+                Toast::errorToastStopRedirection("error", "Action non autorisée sur cet utilisateur");
             } else {
                 $this->userRepo->supprimerUtilisateur($idUtilisateur);
+                Toast::setToast("success", "Utilisateur Supprimé");
                 header('Location: index.php?module=utilisateur&action=gestionAdministrateurs');
                 exit();
             }

@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../../Commun/Autorisations.php';
+require_once __DIR__ . '/../../Commun/Utilitaires.php';
 require_once __DIR__ . '/../../Commun/Csrf.php';
 require_once __DIR__ . '/../Modele/GroupeRepository.php';
 require_once __DIR__ . '/../Vue/GroupeVue.php';
@@ -15,7 +16,7 @@ class GroupeControleur {
     }
 
     public function creer(): void {
-        Autorisations::redirigerAccueilSi(!Autorisations::estConnecté());
+        Utilitaires::redirigerAccueilSi(!Autorisations::estConnecté());
 
         $erreurs = [];
 

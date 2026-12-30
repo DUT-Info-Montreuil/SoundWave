@@ -25,18 +25,6 @@ class Autorisations extends BDD{
     }
 
     /**
-     * Redirige la personne à "index.php" si la condition est validé.
-     * @param bool $conditiondeRedirection condition à valider pour la redirection
-     * @return void
-     */
-    public static function redirigerAccueilSi(bool $conditiondeRedirection):void{
-        if($conditiondeRedirection){
-            header('Location: index.php');
-            exit();
-        }
-    }
-
-    /**
      * Vérifie si l'utilisateur est connecté et s'il est Administrateur.
      * @return bool Vrai si l'utilisateur est connecté et s'il est un Administrateur, sinon Faux.
      */
